@@ -872,7 +872,9 @@
       $('#formulaHint').textContent = lastF ? '이전 ' + (lastF.ml || 0) + 'ml · ' + hhmm(lastF.at) : '';
 
       // bf
-      bfState.side = (editing && editing.type === 'bf') ? (editing.side || 'L') : 'L';
+      var lastBf = latestOf(['bf']);
+      var nextSide = (lastBf && lastBf.side === 'L') ? 'R' : 'L';
+      bfState.side = (editing && editing.type === 'bf') ? (editing.side === 'R' ? 'R' : 'L') : nextSide;
       bfState.min = (editing && editing.type === 'bf') ? num(editing.min) : 10;
       stopBfTimer(true);
       $$('#bfSide .segbtn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-side') === bfState.side); });
