@@ -748,10 +748,8 @@
       $('#bfTime').value = editing ? hhmm(editing.at) : defTime;
     } else if (name === 'formula') {
       var ml = editing ? num(editing.ml) : 120;
-      $('#formulaInput').value = ml;
       $('#formulaRange').value = Math.min(280, ml);
       $('#formulaMl').textContent = ml;
-      $$('#formulaChips .chip').forEach(function (b) { b.classList.toggle('active', +b.getAttribute('data-ml') === ml); });
       $('#formulaTime').value = editing ? hhmm(editing.at) : defTime;
       var lastF = latestOf(['formula']);
       $('#formulaHint').textContent = lastF ? '이전 ' + (lastF.ml || 0) + 'ml · ' + hhmm(lastF.at) : '';
@@ -850,7 +848,7 @@
   }
 
   function recordFormula() {
-    var ml = Math.max(0, num($('#formulaInput').value));
+    var ml = Math.max(0, num($('#formulaRange').value));
     if (!ml) { toast('먹은 양을 입력해주세요'); return; }
     var rec = editing ? Object.assign({}, editing) : { id: uid(), type: 'formula', at: 0 };
     rec.type = 'formula'; rec.ml = ml;
@@ -1137,23 +1135,11 @@
 
     // formula
     function setFormula(v) {
-      v = Math.max(0, Math.round(v));
-      $('#formulaInput').value = v;
-      $('#formulaRange').value = Math.min(280, v);
+      v = Math.max(0, Math.min(280, Math.round(v)));
+      $('#formulaRange').value = v;
       $('#formulaMl').textContent = v;
-      $$('#formulaChips .chip').forEach(function (x) { x.classList.toggle('active', +x.getAttribute('data-ml') === v); });
     }
     $('#formulaRange').addEventListener('input', function () { setFormula(+this.value); });
-    $$('#formulaChips .chip').forEach(function (b) {
-      b.addEventListener('click', function () { setFormula(+b.getAttribute('data-ml')); });
-    });
-    $('#formulaMinus').addEventListener('click', function () { setFormula(num($('#formulaInput').value) - 10); });
-    $('#formulaPlus').addEventListener('click', function () { setFormula(num($('#formulaInput').value) + 10); });
-    $('#formulaInput').addEventListener('input', function () {
-      var v = num(this.value);
-      $('#formulaMl').textContent = v;
-      $('#formulaRange').value = Math.min(280, v);
-    });
     $('#formulaSave').addEventListener('click', recordFormula);
 
     // food
