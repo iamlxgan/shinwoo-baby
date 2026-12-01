@@ -202,7 +202,7 @@ h1,h2,h3,p{ margin:0; }
 }
 .feed-tabs{ margin-bottom:14px; }
 #sheet-feed .sheet-inner{
-  height:530px;
+  height:560px;
   max-height:86vh;
   display:flex;
   flex-direction:column;
