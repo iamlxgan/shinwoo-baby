@@ -55,10 +55,21 @@ h1,h2,h3,p{ margin:0; }
 
 /* ---------------- header ---------------- */
 .top{ padding:6px 2px 0; }
-.toprow{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
-.who h1{ font-size:27px; font-weight:700; letter-spacing:-.6px; line-height:1.15; }
-.who .sub{ margin-top:3px; font-size:13px; color:var(--label2); font-weight:500; letter-spacing:-.1px; }
+.toprow{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.who{ min-width:0; }
+.who-line{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.who h1{ font-size:25px; font-weight:700; letter-spacing:-.6px; line-height:1.15; }
+.who .sub{ margin-top:4px; font-size:12.5px; color:var(--label2); font-weight:500; letter-spacing:-.1px; }
 .sepdot{ margin:0 5px; color:#C4C4C8; }
+
+.daybar-mini{
+  display:inline-flex; align-items:center; gap:1px;
+  background:rgba(118,118,128,.09); border-radius:999px; padding:2px 4px;
+}
+.daybar-mini .daynav{ width:24px; height:24px; border-radius:50%; }
+.daybar-mini .daynav svg{ width:14px; height:14px; }
+.daybar-mini .daylabel{ font-size:12px; font-weight:600; padding:2px 4px; white-space:nowrap; }
+.daybar-mini .daylabel small{ font-size:11px; margin-left:3px; color:var(--label3); }
 
 .sync{
   display:inline-flex; align-items:center; gap:5px;

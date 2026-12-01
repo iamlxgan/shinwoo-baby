@@ -737,6 +737,43 @@
     if (tab !== 'bf') stopBfTimer(true);
   }
 
+  var G_META = {
+    weight: { label: '몸무게', unit: 'kg', min: 3, max: 15, step: 0.1, ticks: ['3', '7', '11', '15kg'] },
+    height: { label: '키', unit: 'cm', min: 45, max: 90, step: 0.5, ticks: ['45', '60', '75', '90cm'] },
+    head: { label: '머리둘레', unit: 'cm', min: 32, max: 52, step: 0.5, ticks: ['32', '39', '45', '52cm'] }
+  };
+  var gDraft = { weight: null, height: null, head: null };
+  var gDefaults = { weight: 7.2, height: 60.0, head: 41.0 };
+  var gActiveMetric = 'weight';
+
+  function renderGrowthTabs() {
+    $('#gTabValWeight').textContent = gDraft.weight !== null ? trimNum(gDraft.weight) + 'kg' : '—';
+    $('#gTabValHeight').textContent = gDraft.height !== null ? trimNum(gDraft.height) + 'cm' : '—';
+    $('#gTabValHead').textContent = gDraft.head !== null ? trimNum(gDraft.head) + 'cm' : '—';
+    $$('#gMetricTabs .tri').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-gmetric') === gActiveMetric);
+    });
+  }
+
+  function selectGrowthMetric(metric, keepNull) {
+    gActiveMetric = metric;
+    var meta = G_META[metric];
+    if (!keepNull && gDraft[metric] === null) {
+      gDraft[metric] = gDefaults[metric];
+    }
+    var val = gDraft[metric];
+    var r = $('#gRange');
+    r.min = meta.min; r.max = meta.max; r.step = meta.step;
+    r.value = val !== null ? val : gDefaults[metric];
+    updateRangeFill(r);
+    $('#gEditorLabel').textContent = meta.label;
+    $('#gActiveNum').textContent = val !== null ? trimNum(val) : '—';
+    $('#gActiveUnit').textContent = val !== null ? meta.unit : '';
+    $('#gClearMetric').hidden = (val === null);
+    $('#gRangeTicks').innerHTML = meta.ticks.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+    renderGrowthTabs();
+  }
+
   function openSheet(name, opts) {
     opts = opts || {};
     if (name === 'bf' || name === 'formula' || name === 'food') {
@@ -1290,43 +1327,6 @@
     });
 
     // growth
-    var G_META = {
-      weight: { label: '몸무게', unit: 'kg', min: 3, max: 15, step: 0.1, ticks: ['3', '7', '11', '15kg'] },
-      height: { label: '키', unit: 'cm', min: 45, max: 90, step: 0.5, ticks: ['45', '60', '75', '90cm'] },
-      head: { label: '머리둘레', unit: 'cm', min: 32, max: 52, step: 0.5, ticks: ['32', '39', '45', '52cm'] }
-    };
-    var gDraft = { weight: null, height: null, head: null };
-    var gDefaults = { weight: 7.2, height: 60.0, head: 41.0 };
-    var gActiveMetric = 'weight';
-
-    function renderGrowthTabs() {
-      $('#gTabValWeight').textContent = gDraft.weight !== null ? trimNum(gDraft.weight) + 'kg' : '—';
-      $('#gTabValHeight').textContent = gDraft.height !== null ? trimNum(gDraft.height) + 'cm' : '—';
-      $('#gTabValHead').textContent = gDraft.head !== null ? trimNum(gDraft.head) + 'cm' : '—';
-      $$('#gMetricTabs .tri').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-gmetric') === gActiveMetric);
-      });
-    }
-
-    function selectGrowthMetric(metric, keepNull) {
-      gActiveMetric = metric;
-      var meta = G_META[metric];
-      if (!keepNull && gDraft[metric] === null) {
-        gDraft[metric] = gDefaults[metric];
-      }
-      var val = gDraft[metric];
-      var r = $('#gRange');
-      r.min = meta.min; r.max = meta.max; r.step = meta.step;
-      r.value = val !== null ? val : gDefaults[metric];
-      updateRangeFill(r);
-      $('#gEditorLabel').textContent = meta.label;
-      $('#gActiveNum').textContent = val !== null ? trimNum(val) : '—';
-      $('#gActiveUnit').textContent = val !== null ? meta.unit : '';
-      $('#gClearMetric').hidden = (val === null);
-      $('#gRangeTicks').innerHTML = meta.ticks.map(function (t) { return '<span>' + t + '</span>'; }).join('');
-      renderGrowthTabs();
-    }
-
     $$('#gMetricTabs .tri').forEach(function (b) {
       b.addEventListener('click', function () {
         selectGrowthMetric(b.getAttribute('data-gmetric'), false);
