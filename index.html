@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 
@@ -272,15 +272,10 @@
         </div>
         <button class="pill-btn ghost sm" id="bfTimerReset" style="margin-top:8px;">초기화</button>
       </div>
-      <div class="field">
-        <div class="field-head"><span>수유 시간</span><span class="field-val" id="bfMinVal">10분</span></div>
-        <div class="chips" id="bfChips">
-          <button class="chip" data-min="5">5분</button>
-          <button class="chip" data-min="10">10분</button>
-          <button class="chip" data-min="15">15분</button>
-          <button class="chip" data-min="20">20분</button>
-          <button class="chip" data-min="25">25분</button>
-        </div>
+      <div class="big-value"><span id="bfMinVal">10</span><span class="bv-unit">분</span></div>
+      <div class="range-wrap">
+        <input class="ml-range" id="bfRange" type="range" min="0" max="40" step="1" value="10">
+        <div class="ticks"><span>0</span><span>20</span><span>40분</span></div>
       </div>
       <div class="field">
         <div class="field-head"><span>시각</span></div>
@@ -455,6 +450,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

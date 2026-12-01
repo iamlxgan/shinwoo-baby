@@ -202,8 +202,8 @@ h1,h2,h3,p{ margin:0; }
 }
 .feed-tabs{ margin-bottom:14px; }
 #sheet-feed .sheet-inner{
-  height:595px;
-  max-height:88vh;
+  height:530px;
+  max-height:86vh;
   display:flex;
   flex-direction:column;
 }
@@ -213,19 +213,17 @@ h1,h2,h3,p{ margin:0; }
   flex-direction:column;
 }
 #sheet-feed .feed-panel[hidden]{ display:none !important; }
-#sheet-feed .feed-panel[data-feed-panel="formula"] .big-value,
-#sheet-feed .feed-panel[data-feed-panel="food"] .big-value{
+#sheet-feed .timer-box{ padding:6px 0 4px; }
+#sheet-feed .timer-time{ font-size:30px; margin-bottom:6px; }
+#sheet-feed .feed-panel .big-value{
   margin-top:auto;
   margin-bottom:6px;
   font-size:44px;
 }
-#sheet-feed .feed-panel[data-feed-panel="formula"] .range-wrap,
-#sheet-feed .feed-panel[data-feed-panel="food"] .range-wrap{
-  margin:0 0 18px;
+#sheet-feed .feed-panel .range-wrap{
+  margin:0 0 16px;
 }
-#sheet-feed .feed-panel .field:last-of-type{ margin-top:auto; }
-#sheet-feed .feed-panel[data-feed-panel="formula"] .field:last-of-type,
-#sheet-feed .feed-panel[data-feed-panel="food"] .field:last-of-type{
+#sheet-feed .feed-panel .field:last-of-type{
   margin-top:0;
 }
 #sheet-feed .feed-panel .primary{ margin-top:8px; }

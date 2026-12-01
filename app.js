@@ -876,8 +876,9 @@
       bfState.min = (editing && editing.type === 'bf') ? num(editing.min) : 10;
       stopBfTimer(true);
       $$('#bfSide .segbtn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-side') === bfState.side); });
-      $$('#bfChips .chip').forEach(function (b) { b.classList.toggle('active', +b.getAttribute('data-min') === bfState.min); });
-      $('#bfMinVal').textContent = bfState.min + '분';
+      $('#bfRange').value = Math.min(40, bfState.min);
+      updateRangeFill($('#bfRange'));
+      $('#bfMinVal').textContent = bfState.min;
       $('#bfTime').value = (editing && editing.type === 'bf') ? hhmm(editing.at) : defTime;
 
       // food
@@ -1280,19 +1281,18 @@
         $$('#bfSide .segbtn').forEach(function (x) { x.classList.toggle('active', x === b); });
       });
     });
-    $$('#bfChips .chip').forEach(function (b) {
-      b.addEventListener('click', function () {
-        bfState.min = +b.getAttribute('data-min');
-        $('#bfMinVal').textContent = bfState.min + '분';
-        $$('#bfChips .chip').forEach(function (x) { x.classList.toggle('active', x === b); });
-      });
-    });
+    function setBfMin(v) {
+      v = Math.max(0, Math.min(40, Math.round(v)));
+      bfState.min = v;
+      $('#bfRange').value = v;
+      updateRangeFill($('#bfRange'));
+      $('#bfMinVal').textContent = v;
+    }
+    $('#bfRange').addEventListener('input', function () { setBfMin(+this.value); });
     $('#bfTimerBtn').addEventListener('click', function () {
       if (bfState.timer) {
         var sec = Math.floor((Date.now() - bfState.started) / 1000);
-        bfState.min = Math.max(1, Math.round(sec / 60));
-        $('#bfMinVal').textContent = bfState.min + '분';
-        $$('#bfChips .chip').forEach(function (x) { x.classList.toggle('active', +x.getAttribute('data-min') === bfState.min); });
+        setBfMin(Math.max(1, Math.round(sec / 60)));
         stopBfTimer(true);
         toast('타이머 ' + Math.floor(sec / 60) + '분 ' + (sec % 60) + '초');
       } else {
