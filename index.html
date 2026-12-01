@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -413,12 +413,35 @@
     <div class="sheet-head"><h2 id="growthTitle">성장 기록</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
     <div class="field">
       <div class="field-head"><span>날짜</span></div>
-      <input class="textinput" id="gDate" type="date">
+      <input class="timeinput" id="gDate" type="date">
     </div>
-    <div class="triple-input">
-      <label class="ti"><span>몸무게</span><input id="gWeightInput" type="number" inputmode="decimal" step="0.1" min="0" placeholder="0.0"><i>kg</i></label>
-      <label class="ti"><span>키</span><input id="gHeightInput" type="number" inputmode="decimal" step="0.1" min="0" placeholder="0.0"><i>cm</i></label>
-      <label class="ti"><span>머리둘레</span><input id="gHeadInput" type="number" inputmode="decimal" step="0.1" min="0" placeholder="0.0"><i>cm</i></label>
+    <div class="triple g-triple" id="gMetricTabs">
+      <button class="tri active" data-gmetric="weight">
+        <span class="tri-emoji">⚖️</span>
+        <span>몸무게</span>
+        <b class="tri-val" id="gTabValWeight">—</b>
+      </button>
+      <button class="tri" data-gmetric="height">
+        <span class="tri-emoji">📏</span>
+        <span>키</span>
+        <b class="tri-val" id="gTabValHeight">—</b>
+      </button>
+      <button class="tri" data-gmetric="head">
+        <span class="tri-emoji">👶</span>
+        <span>머리둘레</span>
+        <b class="tri-val" id="gTabValHead">—</b>
+      </button>
+    </div>
+    <div class="g-editor">
+      <div class="g-editor-top">
+        <span class="g-editor-label" id="gEditorLabel">몸무게</span>
+        <button class="pill-btn ghost sm" id="gClearMetric" type="button">미입력</button>
+      </div>
+      <div class="big-value"><span id="gActiveNum">7.2</span><span class="bv-unit" id="gActiveUnit">kg</span></div>
+      <div class="range-wrap">
+        <input class="ml-range" id="gRange" type="range" min="3" max="15" step="0.1" value="7.2">
+        <div class="range-ticks" id="gRangeTicks"><span>3</span><span>7</span><span>11</span><span>15kg</span></div>
+      </div>
     </div>
     <button class="primary" id="growthSave">저장</button>
     <button class="delete" id="growthDelete" hidden><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg>이 기록 삭제</button>
@@ -427,6 +450,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

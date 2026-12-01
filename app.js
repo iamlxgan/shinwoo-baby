@@ -726,8 +726,9 @@
   var LAST_FEED_KEY = 'shinwoo-last-feed';
   function updateRangeFill(el) {
     if (!el) return;
+    var min = +el.min || 0;
     var max = +el.max || 100;
-    var pct = Math.max(0, Math.min(100, (+el.value / max) * 100));
+    var pct = Math.max(0, Math.min(100, ((+el.value - min) / (max - min)) * 100));
     el.style.setProperty('--pct', pct + '%');
   }
   function switchFeedTab(tab) {
@@ -806,9 +807,28 @@
     } else if (name === 'growth') {
       $('#growthTitle').textContent = editing ? '성장 기록 수정' : '성장 기록 추가';
       $('#gDate').value = editing ? editing.date : ymd(Date.now());
-      $('#gWeightInput').value = editing && editing.weight ? editing.weight : '';
-      $('#gHeightInput').value = editing && editing.height ? editing.height : '';
-      $('#gHeadInput').value = editing && editing.head ? editing.head : '';
+      var latestG = state.growth.filter(function (g) { return !g.del; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+      var defW = null, defH = null, defHd = null;
+      latestG.forEach(function (g) {
+        if (defW === null && g.weight) defW = g.weight;
+        if (defH === null && g.height) defH = g.height;
+        if (defHd === null && g.head) defHd = g.head;
+      });
+      gDefaults.weight = defW || 7.2;
+      gDefaults.height = defH || 60.0;
+      gDefaults.head = defHd || 41.0;
+
+      if (editing) {
+        gDraft = {
+          weight: editing.weight ? num(editing.weight) : null,
+          height: editing.height ? num(editing.height) : null,
+          head: editing.head ? num(editing.head) : null
+        };
+      } else {
+        gDraft = { weight: gDefaults.weight, height: null, head: null };
+      }
+      var firstMetric = gDraft.weight !== null ? 'weight' : (gDraft.height !== null ? 'height' : (gDraft.head !== null ? 'head' : 'weight'));
+      selectGrowthMetric(firstMetric, true);
       $('#growthDelete').hidden = !editing;
     }
 
@@ -1270,16 +1290,74 @@
     });
 
     // growth
+    var G_META = {
+      weight: { label: '몸무게', unit: 'kg', min: 3, max: 15, step: 0.1, ticks: ['3', '7', '11', '15kg'] },
+      height: { label: '키', unit: 'cm', min: 45, max: 90, step: 0.5, ticks: ['45', '60', '75', '90cm'] },
+      head: { label: '머리둘레', unit: 'cm', min: 32, max: 52, step: 0.5, ticks: ['32', '39', '45', '52cm'] }
+    };
+    var gDraft = { weight: null, height: null, head: null };
+    var gDefaults = { weight: 7.2, height: 60.0, head: 41.0 };
+    var gActiveMetric = 'weight';
+
+    function renderGrowthTabs() {
+      $('#gTabValWeight').textContent = gDraft.weight !== null ? trimNum(gDraft.weight) + 'kg' : '—';
+      $('#gTabValHeight').textContent = gDraft.height !== null ? trimNum(gDraft.height) + 'cm' : '—';
+      $('#gTabValHead').textContent = gDraft.head !== null ? trimNum(gDraft.head) + 'cm' : '—';
+      $$('#gMetricTabs .tri').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-gmetric') === gActiveMetric);
+      });
+    }
+
+    function selectGrowthMetric(metric, keepNull) {
+      gActiveMetric = metric;
+      var meta = G_META[metric];
+      if (!keepNull && gDraft[metric] === null) {
+        gDraft[metric] = gDefaults[metric];
+      }
+      var val = gDraft[metric];
+      var r = $('#gRange');
+      r.min = meta.min; r.max = meta.max; r.step = meta.step;
+      r.value = val !== null ? val : gDefaults[metric];
+      updateRangeFill(r);
+      $('#gEditorLabel').textContent = meta.label;
+      $('#gActiveNum').textContent = val !== null ? trimNum(val) : '—';
+      $('#gActiveUnit').textContent = val !== null ? meta.unit : '';
+      $('#gClearMetric').hidden = (val === null);
+      $('#gRangeTicks').innerHTML = meta.ticks.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+      renderGrowthTabs();
+    }
+
+    $$('#gMetricTabs .tri').forEach(function (b) {
+      b.addEventListener('click', function () {
+        selectGrowthMetric(b.getAttribute('data-gmetric'), false);
+      });
+    });
+    $('#gRange').addEventListener('input', function () {
+      var v = num(this.value);
+      gDraft[gActiveMetric] = v;
+      updateRangeFill(this);
+      $('#gActiveNum').textContent = trimNum(v);
+      $('#gActiveUnit').textContent = G_META[gActiveMetric].unit;
+      $('#gClearMetric').hidden = false;
+      renderGrowthTabs();
+    });
+    $('#gClearMetric').addEventListener('click', function () {
+      gDraft[gActiveMetric] = null;
+      selectGrowthMetric(gActiveMetric, true);
+    });
+
     $('#addGrowth').addEventListener('click', function () { openSheet('growth'); });
     $('#growthSave').addEventListener('click', function () {
       var date = $('#gDate').value || ymd(Date.now());
-      var w = $('#gWeightInput').value, h = $('#gHeightInput').value, hd = $('#gHeadInput').value;
-      if (!w && !h && !hd) { toast('한 가지 이상 입력해주세요'); return; }
+      if (gDraft.weight === null && gDraft.height === null && gDraft.head === null) {
+        toast('한 가지 이상 입력해주세요');
+        return;
+      }
       var rec;
       if (editing) {
-        rec = Object.assign({}, editing, { date: date, weight: w ? num(w) : null, height: h ? num(h) : null, head: hd ? num(hd) : null, t: Date.now() });
+        rec = Object.assign({}, editing, { date: date, weight: gDraft.weight, height: gDraft.height, head: gDraft.head, t: Date.now() });
       } else {
-        rec = { id: 'g' + date.replace(/-/g, '') + uid().slice(0, 3), date: date, weight: w ? num(w) : null, height: h ? num(h) : null, head: hd ? num(hd) : null, t: Date.now() };
+        rec = { id: 'g' + date.replace(/-/g, '') + uid().slice(0, 3), date: date, weight: gDraft.weight, height: gDraft.height, head: gDraft.head, t: Date.now() };
       }
       state.growth = state.growth.filter(function (g) { return g.id !== rec.id; }).concat([rec]);
       state.updatedAt = Date.now();
