@@ -554,9 +554,13 @@
   function renderGrowth() {
     var list = growthList();
     var last = list[0], prev = list[1];
-    $('#gWeight').textContent = last && last.weight ? trimNum(last.weight) : '—';
-    $('#gHeight').textContent = last && last.height ? trimNum(last.height) : '—';
-    $('#gHead').textContent = last && last.head ? trimNum(last.head) : '—';
+    function latestVal(key) {
+      for (var i = 0; i < list.length; i++) { if (list[i][key]) return trimNum(list[i][key]); }
+      return '—';
+    }
+    $('#gWeight').textContent = latestVal('weight');
+    $('#gHeight').textContent = latestVal('height');
+    $('#gHead').textContent = latestVal('head');
     var delta = '';
     if (last && prev && last.weight && prev.weight) {
       var diff = last.weight - prev.weight;
@@ -612,7 +616,7 @@
       '<path d="' + area + '" fill="url(#gg)"/>' +
       '<path d="' + line + '" fill="none" stroke="#0A84FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
       dots +
-      '<text x="' + Math.min(W - 30, lastX + 6) + '" y="' + Math.max(11, lastY - 7) + '" font-size="10" font-weight="700" fill="#0A84FF">' +
+      '<text x="' + (lastX - 5) + '" y="' + Math.max(11, lastY - 8) + '" font-size="10" font-weight="700" fill="#0A84FF" text-anchor="end">' +
       trimNum(vals[vals.length - 1]) + 'kg</text>' +
       '</svg>';
   }
