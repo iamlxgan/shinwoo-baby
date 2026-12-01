@@ -367,8 +367,6 @@ h1,h2,h3,p{ margin:0; }
   font-size:12px; font-weight:600; padding:5px 10px; border-radius:999px; cursor:pointer;
 }
 .copy-day-btn:active{ transform:scale(.96); }
-.food-react{ margin-bottom:6px; gap:6px; }
-#sheet-feed .feed-panel[data-feed-panel="food"] .big-value.small{ margin:6px 0 4px; }
 .pagehead h1{ font-size:27px; font-weight:700; letter-spacing:-.6px; }
 .pagehead .sub{ margin-top:2px; font-size:13px; color:var(--label2); font-weight:500; }
 
