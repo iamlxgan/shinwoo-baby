@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 
@@ -74,6 +74,7 @@
         </span>
         <span class="memo-meta" id="memoMeta">남기기</span>
       </button>
+      <button class="health-alert" id="healthAlertBanner" data-open="health" hidden></button>
     </header>
 
     <div class="hero-split">
@@ -118,6 +119,11 @@
         <div class="dmax"><span class="dl">총 수면</span><span class="dv" id="sumSleep">0분</span></div>
         <div class="dmax"><span class="dl">수유</span><span class="dv" id="sumFeed">0ml</span><span class="dsub" id="sumFeedSub">모유 0분</span></div>
         <div class="dmax"><span class="dl">기저귀</span><span class="dv" id="sumDiaper">0회</span></div>
+      </div>
+
+      <div class="day-bar">
+        <span class="day-bar-title">타임라인</span>
+        <button class="copy-day-btn" id="copyDayBtn" type="button">하루 요약 복사</button>
       </div>
 
       <ul class="timeline" id="timeline"></ul>
@@ -289,6 +295,12 @@
         <div class="field-head"><span>메뉴</span></div>
         <input class="textinput" id="foodMenu" type="text" placeholder="예: 쌀미음 + 애호박">
       </div>
+      <div class="chips food-react" id="foodReactChips">
+        <button class="chip" id="foodNewBtn" type="button">새 재료</button>
+        <button class="chip" data-react="ok" type="button">괜찮음</button>
+        <button class="chip" data-react="rash" type="button">붉음</button>
+        <button class="chip" data-react="refuse" type="button">거부</button>
+      </div>
       <div class="big-value small"><span id="foodMl">60</span><span class="bv-unit">ml</span></div>
       <div class="range-wrap">
         <input class="ml-range" id="foodRange" type="range" min="0" max="200" step="5" value="60">
@@ -449,6 +461,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

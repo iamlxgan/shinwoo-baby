@@ -330,6 +330,41 @@
     }
   }
 
+  function calcAvgFeedGap() {
+    var cutoff = Date.now() - 7 * DAY;
+    var feeds = state.records.filter(function (r) {
+      return !r.del && (r.type === 'bf' || r.type === 'formula' || r.type === 'food') && r.at >= cutoff;
+    }).sort(function (a, b) { return a.at - b.at; });
+    var gaps = [];
+    for (var i = 1; i < feeds.length; i++) {
+      var g = feeds[i].at - feeds[i - 1].at;
+      if (g > 20 * 60000 && g < 10 * 3600000) gaps.push(g);
+    }
+    if (gaps.length < 2) return null;
+    return gaps.reduce(function (a, b) { return a + b; }, 0) / gaps.length;
+  }
+
+  function renderHealthBanner() {
+    var el = $('#healthAlertBanner');
+    if (!el) return;
+    var cutoff = Date.now() - 12 * 3600000;
+    var lt = latestOf(['temp']), lm = latestOf(['med']);
+    var parts = [];
+    if (lt && lt.at >= cutoff && lt.c >= 38.0) {
+      parts.push('체온 ' + trimNum(lt.c) + '°C (' + shortElapsed(lt.at) + ' 전)');
+    }
+    if (lm && lm.at >= cutoff) {
+      var dname = lm.drug === 'ibuprofen' ? '이부프로펜' : '아세트아미노펜';
+      parts.push(dname + ' ' + shortElapsed(lm.at) + ' 경과');
+    }
+    if (parts.length) {
+      el.innerHTML = '<span>🌡️ ' + parts.join(' · ') + '</span><span style="opacity:.7;">확인 ›</span>';
+      el.hidden = false;
+    } else {
+      el.hidden = true;
+    }
+  }
+
   /* ---------------- render: status cards ---------------- */
   function renderStatus() {
     var dia = latestOf(['diaper']);
@@ -347,11 +382,14 @@
       var label = feed.type === 'bf' ? '모유 ' + (feed.min || 0) + '분'
         : feed.type === 'formula' ? '분유 ' + (feed.ml || 0) + 'ml'
           : '이유식 ' + (feed.ml || 0) + 'ml';
-      $('#feedSub').textContent = label + ' · ' + hhmm(feed.at);
+      var avgGap = calcAvgFeedGap();
+      var nextTxt = avgGap ? ' · 다음 ' + hhmm(feed.at + avgGap) : '';
+      $('#feedSub').textContent = label + ' · ' + hhmm(feed.at) + nextTxt;
     } else {
       $('#feedVal').textContent = '—';
       $('#feedSub').textContent = '기록 없음';
     }
+    renderHealthBanner();
 
     var s = openSleep(), lastSleep = latestOf(['sleep']), card = $('#statSleep');
     if (s) {
@@ -414,7 +452,16 @@
     switch (r.type) {
       case 'bf': return ['모유', (r.side === 'R' ? '오른쪽 ' : r.side === 'both' ? '양쪽 ' : '왼쪽 ') + (r.min || 0) + '분', 'bf'];
       case 'formula': return ['분유', (r.ml || 0) + 'ml', 'formula'];
-      case 'food': return ['이유식', (r.menu ? r.menu + ' · ' : '') + (r.ml || 0) + 'ml', 'food'];
+      case 'food': {
+        var fparts = [];
+        if (r.menu) fparts.push(r.menu);
+        fparts.push((r.ml || 0) + 'ml');
+        if (r.newIng) fparts.push('새 재료');
+        if (r.reaction === 'ok') fparts.push('괜찮음');
+        else if (r.reaction === 'rash') fparts.push('붉음');
+        else if (r.reaction === 'refuse') fparts.push('거부');
+        return ['이유식', fparts.join(' · '), 'food'];
+      }
       case 'diaper': return ['기저귀', r.kind === 'wet' ? '소변' : r.kind === 'dirty' ? '대변' : '혼합', 'diaper'];
       case 'sleep': return ['수면', r.end ? durText(r.end - r.at) + ' 잠' : '자는 중 · ' + shortElapsed(r.at) + '째', 'sleep'];
       case 'temp': return ['체온', trimNum(r.c) + '°C', 'temp'];
@@ -839,6 +886,12 @@
       updateRangeFill($('#foodRange'));
       $('#foodMl').textContent = fml;
       $('#foodTime').value = (editing && editing.type === 'food') ? hhmm(editing.at) : defTime;
+      foodNewIng = !!(editing && editing.type === 'food' && editing.newIng);
+      foodReaction = (editing && editing.type === 'food' && editing.reaction) ? editing.reaction : '';
+      $('#foodNewBtn').classList.toggle('active', foodNewIng);
+      $$('#foodReactChips [data-react]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-react') === foodReaction);
+      });
     } else if (name === 'diaper') {
       $$('#sheet-diaper .tri').forEach(function (b) {
         b.classList.toggle('active', editing && b.getAttribute('data-kind') === editing.kind);
@@ -960,11 +1013,15 @@
     flashFeed();
   }
 
+  var foodNewIng = false, foodReaction = '';
+
   function recordFood() {
     var ml = Math.max(0, num($('#foodRange').value));
     var menu = $('#foodMenu').value.trim();
     var rec = editing ? Object.assign({}, editing) : { id: uid(), type: 'food', at: 0 };
     rec.type = 'food'; rec.ml = ml; rec.menu = menu;
+    rec.newIng = foodNewIng;
+    rec.reaction = foodReaction;
     rec.at = atFromTime($('#foodTime').value);
     rec.t = Date.now();
     try { localStorage.setItem(LAST_FEED_KEY, 'food'); } catch (e) { }
@@ -1273,7 +1330,43 @@
       $('#foodMl').textContent = v;
     }
     $('#foodRange').addEventListener('input', function () { setFood(+this.value); });
+    $('#foodNewBtn').addEventListener('click', function () {
+      foodNewIng = !foodNewIng;
+      this.classList.toggle('active', foodNewIng);
+    });
+    $$('#foodReactChips [data-react]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = b.getAttribute('data-react');
+        foodReaction = (foodReaction === r) ? '' : r;
+        $$('#foodReactChips [data-react]').forEach(function (x) {
+          x.classList.toggle('active', x.getAttribute('data-react') === foodReaction);
+        });
+      });
+    });
     $('#foodSave').addEventListener('click', recordFood);
+
+    var copyBtn = $('#copyDayBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var list = recordsForDay(curDay);
+        var s = sumDay(list);
+        var d = new Date(curDay);
+        var w = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+        var lines = [
+          '신우 하루 기록 (' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + w + ')',
+          '- 수유: 분유 ' + s.formulaMl + 'ml · 모유 ' + s.bfMin + '분 · 이유식 ' + s.foodMl + 'ml',
+          '- 수면: 총 ' + (s.sleepMin ? durText(s.sleepMin * 60000) : '0분'),
+          '- 기저귀: ' + s.diaper + '회 (소변 ' + s.wet + ' / 대변 ' + s.dirty + ' / 혼합 ' + (s.diaper - s.wet - s.dirty) + ')'
+        ];
+        var txt = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { toast('하루 요약을 복사했어요'); })
+            .catch(function () { toast('복사에 실패했어요'); });
+        } else {
+          toast('하루 요약을 복사했어요');
+        }
+      });
+    }
 
     // diaper
     var diaperKind = null;
