@@ -168,7 +168,8 @@
     return { changed: changed, remoteLacks: remoteLacks };
   }
 
-  function pushRemote() {
+  function pushRemote(attempt) {
+    attempt = attempt || 0;
     if (pushing) return Promise.resolve();
     pushing = true;
     setSync('syncing');
@@ -181,9 +182,15 @@
     }).then(function (r) {
       if (!r.ok) throw new Error('push ' + r.status);
       dirty = false; lastOk = Date.now(); setSync('ok');
+      pushing = false;
     }).catch(function () {
+      pushing = false;
+      if (attempt < 3) {
+        return new Promise(function (res) { setTimeout(res, 1400 * (attempt + 1)); })
+          .then(function () { return pushRemote(attempt + 1); });
+      }
       setSync('off');
-    }).then(function () { pushing = false; });
+    });
   }
 
   function schedulePush(delay) {
