@@ -120,7 +120,7 @@ h1,h2,h3,p{ margin:0; }
   pointer-events:none;
 }
 .hero-stage{
-  position:relative; width:112px; height:112px; margin-top:20px;
+  position:relative; width:108px; height:108px; margin-top:26px;
   border-radius:50%; background:#fff; overflow:hidden;
   box-shadow:0 2px 10px rgba(10,132,255,.08);
   display:flex; align-items:center; justify-content:center;
@@ -173,8 +173,11 @@ h1,h2,h3,p{ margin:0; }
 .range-wrap{ margin:6px 0 12px; }
 .ml-range{
   -webkit-appearance:none; appearance:none; width:100%; height:10px;
-  border-radius:999px; background:#E5E5EA; outline:none;
+  border-radius:999px;
+  background:linear-gradient(to right, #007AFF 0%, #007AFF var(--pct, 40%), #E5E5EA var(--pct, 40%), #E5E5EA 100%);
+  outline:none;
 }
+.feed-tabs{ margin-bottom:14px; }
 .ml-range::-webkit-slider-thumb{
   -webkit-appearance:none; appearance:none; width:28px; height:28px;
   border-radius:50%; background:#007AFF; border:3px solid #fff;
@@ -195,18 +198,19 @@ h1,h2,h3,p{ margin:0; }
 
 /* ---------------- quick bar ---------------- */
 .quick{
-  display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin-top:12px;
-  background:var(--card); border-radius:var(--r-md); padding:10px 6px;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:12px;
+  background:var(--card); border-radius:var(--r-md); padding:10px 8px;
   box-shadow:var(--shadow-soft);
 }
 .qbtn{
-  display:flex; flex-direction:column; align-items:center; gap:5px;
-  font-size:10.5px; font-weight:600; color:var(--label2); letter-spacing:-.1px;
-  padding:2px 0; border-radius:10px; transition:transform .14s var(--ease), background .18s;
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  font-size:11.5px; font-weight:600; color:var(--label2); letter-spacing:-.1px;
+  padding:4px 0; border-radius:12px; transition:transform .14s var(--ease), background .18s;
 }
 .qbtn:active{ transform:scale(.92); background:rgba(118,118,128,.07); }
-.qico{ width:32px; height:32px; border-radius:11px; display:grid; place-items:center; }
-.qico svg{ width:17px; height:17px; fill:none; }
+.qico{ width:36px; height:36px; border-radius:12px; display:grid; place-items:center; }
+.qico svg{ width:19px; height:19px; fill:none; }
+.q-feed .qico{ background:rgba(10,132,255,.12); color:var(--blue); }
 .q-bf .qico{ background:rgba(255,149,0,.13); color:var(--orange); }
 .q-formula .qico{ background:rgba(10,132,255,.12); color:var(--blue); }
 .q-food .qico{ background:rgba(48,185,77,.13); color:var(--green); }

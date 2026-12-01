@@ -292,7 +292,7 @@
     var now = Date.now();
     if (now < feedLock) return;
     var sheet = currentSheet;
-    if (sheet === 'bf' || sheet === 'formula' || sheet === 'food') {
+    if (sheet === 'feed' || sheet === 'bf' || sheet === 'formula' || sheet === 'food') {
       setChar('feed', '냠냠 맛있다!', '수유 기록 중');
       return;
     }
@@ -723,8 +723,25 @@
   var bfState = { side: 'L', min: 10, timer: null, started: 0, elapsed: 0 };
   var tempVal = 37.0;
 
+  var LAST_FEED_KEY = 'shinwoo-last-feed';
+  function updateRangeFill(el) {
+    if (!el) return;
+    var max = +el.max || 100;
+    var pct = Math.max(0, Math.min(100, (+el.value / max) * 100));
+    el.style.setProperty('--pct', pct + '%');
+  }
+  function switchFeedTab(tab) {
+    $$('#feedTabs .segbtn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-feed-tab') === tab); });
+    $$('#sheet-feed .feed-panel').forEach(function (p) { p.hidden = p.getAttribute('data-feed-panel') !== tab; });
+    if (tab !== 'bf') stopBfTimer(true);
+  }
+
   function openSheet(name, opts) {
     opts = opts || {};
+    if (name === 'bf' || name === 'formula' || name === 'food') {
+      opts.feedTab = name;
+      name = 'feed';
+    }
     currentSheet = name;
     editing = opts.rec || null;
     var el = $('[data-sheet="' + name + '"]');
@@ -738,28 +755,36 @@
     var now = new Date();
     var defTime = hhmm(Date.now());
 
-    if (name === 'bf') {
-      bfState.side = editing ? (editing.side || 'L') : 'L';
-      bfState.min = editing ? num(editing.min) : 10;
+    if (name === 'feed') {
+      var activeTab = editing ? editing.type : (opts.feedTab || localStorage.getItem(LAST_FEED_KEY) || 'formula');
+      if (['formula', 'bf', 'food'].indexOf(activeTab) < 0) activeTab = 'formula';
+      switchFeedTab(activeTab);
+
+      // formula
+      var ml = (editing && editing.type === 'formula') ? num(editing.ml) : 120;
+      $('#formulaRange').value = Math.min(300, ml);
+      updateRangeFill($('#formulaRange'));
+      $('#formulaMl').textContent = ml;
+      $('#formulaTime').value = (editing && editing.type === 'formula') ? hhmm(editing.at) : defTime;
+      var lastF = latestOf(['formula']);
+      $('#formulaHint').textContent = lastF ? '이전 ' + (lastF.ml || 0) + 'ml · ' + hhmm(lastF.at) : '';
+
+      // bf
+      bfState.side = (editing && editing.type === 'bf') ? (editing.side || 'L') : 'L';
+      bfState.min = (editing && editing.type === 'bf') ? num(editing.min) : 10;
       stopBfTimer(true);
       $$('#bfSide .segbtn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-side') === bfState.side); });
       $$('#bfChips .chip').forEach(function (b) { b.classList.toggle('active', +b.getAttribute('data-min') === bfState.min); });
       $('#bfMinVal').textContent = bfState.min + '분';
-      $('#bfTime').value = editing ? hhmm(editing.at) : defTime;
-    } else if (name === 'formula') {
-      var ml = editing ? num(editing.ml) : 120;
-      $('#formulaRange').value = Math.min(280, ml);
-      $('#formulaMl').textContent = ml;
-      $('#formulaTime').value = editing ? hhmm(editing.at) : defTime;
-      var lastF = latestOf(['formula']);
-      $('#formulaHint').textContent = lastF ? '이전 ' + (lastF.ml || 0) + 'ml · ' + hhmm(lastF.at) : '';
-    } else if (name === 'food') {
-      var fml = editing ? num(editing.ml) : 60;
-      $('#foodMenu').value = editing ? (editing.menu || '') : '';
-      $('#foodInput').value = fml;
+      $('#bfTime').value = (editing && editing.type === 'bf') ? hhmm(editing.at) : defTime;
+
+      // food
+      var fml = (editing && editing.type === 'food') ? num(editing.ml) : 60;
+      $('#foodMenu').value = (editing && editing.type === 'food') ? (editing.menu || '') : '';
       $('#foodRange').value = Math.min(200, fml);
+      updateRangeFill($('#foodRange'));
       $('#foodMl').textContent = fml;
-      $('#foodTime').value = editing ? hhmm(editing.at) : defTime;
+      $('#foodTime').value = (editing && editing.type === 'food') ? hhmm(editing.at) : defTime;
     } else if (name === 'diaper') {
       $$('#sheet-diaper .tri').forEach(function (b) {
         b.classList.toggle('active', editing && b.getAttribute('data-kind') === editing.kind);
@@ -843,6 +868,7 @@
     rec.min = Math.max(1, Math.round(bfState.min));
     rec.at = atFromTime($('#bfTime').value);
     rec.t = Date.now();
+    try { localStorage.setItem(LAST_FEED_KEY, 'bf'); } catch (e) { }
     saveRec(rec, '모유 ' + rec.min + '분 기록');
     flashFeed();
   }
@@ -854,17 +880,19 @@
     rec.type = 'formula'; rec.ml = ml;
     rec.at = atFromTime($('#formulaTime').value);
     rec.t = Date.now();
+    try { localStorage.setItem(LAST_FEED_KEY, 'formula'); } catch (e) { }
     saveRec(rec, '분유 ' + ml + 'ml 기록');
     flashFeed();
   }
 
   function recordFood() {
-    var ml = Math.max(0, num($('#foodInput').value));
+    var ml = Math.max(0, num($('#foodRange').value));
     var menu = $('#foodMenu').value.trim();
     var rec = editing ? Object.assign({}, editing) : { id: uid(), type: 'food', at: 0 };
     rec.type = 'food'; rec.ml = ml; rec.menu = menu;
     rec.at = atFromTime($('#foodTime').value);
     rec.t = Date.now();
+    try { localStorage.setItem(LAST_FEED_KEY, 'food'); } catch (e) { }
     saveRec(rec, '이유식 기록');
     flashFeed();
   }
@@ -1037,7 +1065,7 @@
     $$('.stat').forEach(function (b) {
       b.addEventListener('click', function () {
         var act = b.getAttribute('data-open');
-        if (act === 'feed') { openSheet('formula'); return; }
+        if (act === 'feed') { openSheet('feed'); return; }
         if (act === 'sleep') { openSheet('sleep'); return; }
         openSheet('diaper');
       });
@@ -1084,7 +1112,7 @@
       var id = btn.getAttribute('data-rec');
       var rec = state.records.filter(function (r) { return r.id === id; })[0];
       if (!rec) return;
-      var map = { bf: 'bf', formula: 'formula', food: 'food', diaper: 'diaper', sleep: 'sleep', temp: 'health', med: 'health' };
+      var map = { bf: 'feed', formula: 'feed', food: 'feed', diaper: 'diaper', sleep: 'sleep', temp: 'health', med: 'health' };
       openSheet(map[rec.type] || 'diaper', { rec: rec });
     });
 
@@ -1133,10 +1161,16 @@
     $('#bfTimerReset').addEventListener('click', function () { stopBfTimer(true); });
     $('#bfSave').addEventListener('click', recordBF);
 
+    // feed tabs
+    $$('#feedTabs .segbtn').forEach(function (b) {
+      b.addEventListener('click', function () { switchFeedTab(b.getAttribute('data-feed-tab')); });
+    });
+
     // formula
     function setFormula(v) {
-      v = Math.max(0, Math.min(280, Math.round(v)));
+      v = Math.max(0, Math.min(300, Math.round(v)));
       $('#formulaRange').value = v;
+      updateRangeFill($('#formulaRange'));
       $('#formulaMl').textContent = v;
     }
     $('#formulaRange').addEventListener('input', function () { setFormula(+this.value); });
@@ -1144,19 +1178,12 @@
 
     // food
     function setFood(v) {
-      v = Math.max(0, Math.round(v));
-      $('#foodInput').value = v;
-      $('#foodRange').value = Math.min(200, v);
+      v = Math.max(0, Math.min(200, Math.round(v)));
+      $('#foodRange').value = v;
+      updateRangeFill($('#foodRange'));
       $('#foodMl').textContent = v;
     }
     $('#foodRange').addEventListener('input', function () { setFood(+this.value); });
-    $('#foodInput').addEventListener('input', function () {
-      var v = num(this.value);
-      $('#foodMl').textContent = v;
-      $('#foodRange').value = Math.min(200, v);
-    });
-    $('#foodMinus').addEventListener('click', function () { setFood(num($('#foodInput').value) - 10); });
-    $('#foodPlus').addEventListener('click', function () { setFood(num($('#foodInput').value) + 10); });
     $$('#foodChips .chip').forEach(function (b) {
       b.addEventListener('click', function () { $('#foodMenu').value = b.getAttribute('data-menu'); });
     });

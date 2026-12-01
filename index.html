@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
@@ -95,9 +95,7 @@
     </div>
 
     <div class="quick">
-      <button class="qbtn q-bf" data-open="bf"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-bf"/></svg></span><span>모유</span></button>
-      <button class="qbtn q-formula" data-open="formula"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-formula"/></svg></span><span>분유</span></button>
-      <button class="qbtn q-food" data-open="food"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-food"/></svg></span><span>이유식</span></button>
+      <button class="qbtn q-feed" data-open="feed"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-formula"/></svg></span><span>맘마</span></button>
       <button class="qbtn q-diaper" data-open="diaper"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-diaper"/></svg></span><span>기저귀</span></button>
       <button class="qbtn q-sleep" data-open="sleep"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span><span>수면</span></button>
       <button class="qbtn q-health" data-open="health"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-thermo"/></svg></span><span>체온·약</span></button>
@@ -220,92 +218,87 @@
 <!-- ================= sheets ================= -->
 <div class="backdrop" id="backdrop"></div>
 
-<!-- 모유 -->
-<section class="sheet" id="sheet-bf" data-sheet="bf">
+<!-- 맘마 (분유·모유·이유식 통합) -->
+<section class="sheet" id="sheet-feed" data-sheet="feed">
   <div class="sheet-inner">
     <div class="grab"></div>
-    <div class="sheet-head"><h2>모유</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
-    <div class="seg" id="bfSide">
-      <button class="segbtn active" data-side="L">왼쪽</button>
-      <button class="segbtn" data-side="R">오른쪽</button>
-      <button class="segbtn" data-side="both">양쪽</button>
+    <div class="sheet-head"><h2>맘마</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+    <div class="seg feed-tabs" id="feedTabs">
+      <button class="segbtn active" data-feed-tab="formula">분유</button>
+      <button class="segbtn" data-feed-tab="bf">모유</button>
+      <button class="segbtn" data-feed-tab="food">이유식</button>
     </div>
-    <div class="timer-box">
-      <div class="timer-time" id="bfTimer">00:00</div>
-      <div class="timer-row">
-        <button class="pill-btn" id="bfTimerBtn"><svg viewBox="0 0 24 24"><use href="#i-timer"/></svg><span>타이머 시작</span></button>
-        <button class="pill-btn ghost" id="bfTimerReset">초기화</button>
-      </div>
-    </div>
-    <div class="field">
-      <div class="field-head"><span>수유 시간</span><span class="field-val" id="bfMinVal">10분</span></div>
-      <div class="chips" id="bfChips">
-        <button class="chip" data-min="5">5분</button>
-        <button class="chip" data-min="10">10분</button>
-        <button class="chip" data-min="15">15분</button>
-        <button class="chip" data-min="20">20분</button>
-        <button class="chip" data-min="25">25분</button>
-      </div>
-    </div>
-    <div class="field">
-      <div class="field-head"><span>시각</span></div>
-      <input class="timeinput" type="time" id="bfTime">
-    </div>
-    <button class="primary" id="bfSave">기록하기</button>
-    <button class="delete" data-delete hidden><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg>이 기록 삭제</button>
-  </div>
-</section>
 
-<!-- 분유 -->
-<section class="sheet" id="sheet-formula" data-sheet="formula">
-  <div class="sheet-inner">
-    <div class="grab"></div>
-    <div class="sheet-head"><h2>분유</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
-    <div class="big-value"><span id="formulaMl">120</span><span class="bv-unit">ml</span></div>
-    <div class="range-wrap">
-      <input class="ml-range" id="formulaRange" type="range" min="0" max="280" step="10" value="120">
-      <div class="range-ticks"><span>0</span><span>100</span><span>200</span><span>280ml</span></div>
+    <!-- 분유 -->
+    <div class="feed-panel" data-feed-panel="formula">
+      <div class="big-value"><span id="formulaMl">120</span><span class="bv-unit">ml</span></div>
+      <div class="range-wrap">
+        <input class="ml-range" id="formulaRange" type="range" min="0" max="300" step="10" value="120">
+        <div class="range-ticks"><span>0</span><span>100</span><span>200</span><span>300ml</span></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><span>시각</span><span class="field-hint" id="formulaHint"></span></div>
+        <input class="timeinput" type="time" id="formulaTime">
+      </div>
+      <button class="primary" id="formulaSave">기록하기</button>
     </div>
-    <div class="field">
-      <div class="field-head"><span>시각</span><span class="field-hint" id="formulaHint"></span></div>
-      <input class="timeinput" type="time" id="formulaTime">
-    </div>
-    <button class="primary" id="formulaSave">기록하기</button>
-    <button class="delete" data-delete hidden><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg>이 기록 삭제</button>
-  </div>
-</section>
 
-<!-- 이유식 -->
-<section class="sheet" id="sheet-food" data-sheet="food">
-  <div class="sheet-inner">
-    <div class="grab"></div>
-    <div class="sheet-head"><h2>이유식</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
-    <div class="field">
-      <div class="field-head"><span>메뉴</span></div>
-      <input class="textinput" id="foodMenu" type="text" placeholder="예: 쌀미음 + 애호박">
+    <!-- 모유 -->
+    <div class="feed-panel" data-feed-panel="bf" hidden>
+      <div class="seg" id="bfSide">
+        <button class="segbtn active" data-side="L">왼쪽</button>
+        <button class="segbtn" data-side="R">오른쪽</button>
+        <button class="segbtn" data-side="both">양쪽</button>
+      </div>
+      <div class="timer-box">
+        <div class="timer-time" id="bfTimer">00:00</div>
+        <div class="timer-row">
+          <button class="pill-btn" id="bfTimerBtn"><svg viewBox="0 0 24 24"><use href="#i-timer"/></svg><span>타이머 시작</span></button>
+          <button class="pill-btn ghost" id="bfTimerReset">초기화</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-head"><span>수유 시간</span><span class="field-val" id="bfMinVal">10분</span></div>
+        <div class="chips" id="bfChips">
+          <button class="chip" data-min="5">5분</button>
+          <button class="chip" data-min="10">10분</button>
+          <button class="chip" data-min="15">15분</button>
+          <button class="chip" data-min="20">20분</button>
+          <button class="chip" data-min="25">25분</button>
+        </div>
+      </div>
+      <div class="field">
+        <div class="field-head"><span>시각</span></div>
+        <input class="timeinput" type="time" id="bfTime">
+      </div>
+      <button class="primary" id="bfSave">기록하기</button>
     </div>
-    <div class="chips wrap" id="foodChips">
-      <button class="chip" data-menu="쌀미음">쌀미음</button>
-      <button class="chip" data-menu="쌀미음 + 애호박">쌀미음 + 애호박</button>
-      <button class="chip" data-menu="쌀미음 + 단호박">쌀미음 + 단호박</button>
-      <button class="chip" data-menu="소고기 미음">소고기 미음</button>
-      <button class="chip" data-menu="과일 퓨레">과일 퓨레</button>
+
+    <!-- 이유식 -->
+    <div class="feed-panel" data-feed-panel="food" hidden>
+      <div class="field">
+        <div class="field-head"><span>메뉴</span></div>
+        <input class="textinput" id="foodMenu" type="text" placeholder="예: 쌀미음 + 애호박">
+      </div>
+      <div class="chips wrap" id="foodChips">
+        <button class="chip" data-menu="쌀미음">쌀미음</button>
+        <button class="chip" data-menu="쌀미음 + 애호박">쌀미음 + 애호박</button>
+        <button class="chip" data-menu="쌀미음 + 단호박">쌀미음 + 단호박</button>
+        <button class="chip" data-menu="소고기 미음">소고기 미음</button>
+        <button class="chip" data-menu="과일 퓨레">과일 퓨레</button>
+      </div>
+      <div class="big-value small"><span id="foodMl">60</span><span class="bv-unit">ml</span></div>
+      <div class="range-wrap">
+        <input class="ml-range" id="foodRange" type="range" min="0" max="200" step="5" value="60">
+        <div class="range-ticks"><span>0</span><span>100</span><span>200ml</span></div>
+      </div>
+      <div class="field">
+        <div class="field-head"><span>시각</span></div>
+        <input class="timeinput" type="time" id="foodTime">
+      </div>
+      <button class="primary" id="foodSave">기록하기</button>
     </div>
-    <div class="big-value small"><span id="foodMl">60</span><span class="bv-unit">ml</span></div>
-    <div class="range-wrap">
-      <input class="ml-range" id="foodRange" type="range" min="0" max="200" step="5" value="60">
-      <div class="range-ticks"><span>0</span><span>60</span><span>120</span><span>200ml</span></div>
-    </div>
-    <div class="stepper">
-      <button class="step-btn" id="foodMinus">−</button>
-      <input class="step-input" id="foodInput" type="number" inputmode="numeric" min="0" max="400" step="10" value="60">
-      <button class="step-btn" id="foodPlus">+</button>
-    </div>
-    <div class="field">
-      <div class="field-head"><span>시각</span></div>
-      <input class="timeinput" type="time" id="foodTime">
-    </div>
-    <button class="primary" id="foodSave">기록하기</button>
+
     <button class="delete" data-delete hidden><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg>이 기록 삭제</button>
   </div>
 </section>
@@ -434,6 +427,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
