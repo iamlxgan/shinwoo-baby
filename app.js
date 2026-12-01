@@ -638,9 +638,10 @@
     } else {
       el.innerHTML = list.map(function (g) {
         var parts = [];
-        parts.push(g.weight ? '<span>' + trimNum(g.weight) + '<i>kg</i></span>' : '<span class="muted">— kg</span>');
-        parts.push(g.height ? '<span>' + trimNum(g.height) + '<i>cm</i></span>' : '<span class="muted">— cm</span>');
-        parts.push(g.head ? '<span>' + trimNum(g.head) + '<i>cm</i></span>' : '<span class="muted">— cm</span>');
+        if (g.weight) parts.push('<span>' + trimNum(g.weight) + '<i>kg</i></span>');
+        if (g.height) parts.push('<span>' + trimNum(g.height) + '<i>cm</i></span>');
+        if (g.head) parts.push('<span>' + trimNum(g.head) + '<i>cm</i></span>');
+        if (!parts.length) parts.push('<span class="muted">기록 없음</span>');
         var d = parseYmd(g.date);
         var dd = new Date(d);
         return '<li class="grow-item" data-date="' + g.date + '"><span class="grow-date">' + (dd.getFullYear() + '.' + pad(dd.getMonth() + 1) + '.' + pad(dd.getDate())).slice(2) +
@@ -658,7 +659,7 @@
       el.innerHTML = '<p style="font-size:11.5px;color:#8E8E93;text-align:center;padding:14px 0 10px">기록이 2개 이상이면 몸무게 변화를 그래프로 보여드려요</p>';
       return;
     }
-    var W = 320, H = 84, pl = 6, pr = 6, pt = 12, pb = 16;
+    var W = 320, H = 88, pl = 6, pr = 6, pt = 18, pb = 14;
     var vals = pts.map(function (g) { return num(g.weight); });
     var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
     if (max - min < 0.5) { max += 0.25; min -= 0.25; }
@@ -679,7 +680,7 @@
       '<path d="' + area + '" fill="url(#gg)"/>' +
       '<path d="' + line + '" fill="none" stroke="#0A84FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
       dots +
-      '<text x="' + (lastX - 5) + '" y="' + Math.max(11, lastY - 8) + '" font-size="10" font-weight="700" fill="#0A84FF" text-anchor="end">' +
+      '<text x="' + (lastX - 8) + '" y="' + Math.max(11, lastY - 10) + '" font-size="10" font-weight="700" fill="#0A84FF" text-anchor="end">' +
       trimNum(vals[vals.length - 1]) + 'kg</text>' +
       '</svg>';
   }
