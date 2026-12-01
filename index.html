@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
@@ -50,7 +50,10 @@
             <h1>차신우</h1>
             <div class="daybar-mini">
               <button class="daynav" id="prevDay" aria-label="이전 날"><svg viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
-              <button class="daylabel" id="dayLabel">오늘</button>
+              <span class="daylabel-wrap">
+                <button class="daylabel" id="dayLabel" type="button">오늘</button>
+                <input class="daypicker-input" id="dayPicker" type="date" aria-label="날짜 선택">
+              </span>
               <button class="daynav" id="nextDay" aria-label="다음 날"><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
             </div>
           </div>
@@ -454,6 +457,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

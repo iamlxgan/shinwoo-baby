@@ -428,6 +428,8 @@
     var isToday = curDay === today;
     var nextBtn = $('#nextDay');
     if (curDay >= today) { nextBtn.disabled = true; } else { nextBtn.disabled = false; }
+    var dp = $('#dayPicker');
+    if (dp) { dp.max = ymd(today); dp.value = ymd(curDay); }
 
     var d = new Date(curDay);
     var lbl = $('#dayLabel');
@@ -1176,7 +1178,21 @@
     $('#nextDay').addEventListener('click', function () {
       if (curDay < startOfDay(Date.now())) { curDay += DAY; renderDay(); }
     });
-    $('#dayLabel').addEventListener('click', function () { curDay = startOfDay(Date.now()); renderDay(); });
+    var dp = $('#dayPicker');
+    if (dp) {
+      dp.max = ymd(Date.now());
+      dp.value = ymd(curDay);
+      dp.addEventListener('change', function () {
+        if (!this.value) return;
+        var picked = parseYmd(this.value);
+        var today = startOfDay(Date.now());
+        curDay = Math.min(picked, today);
+        renderDay();
+      });
+    }
+    $('#dayLabel').addEventListener('click', function () {
+      if (dp && dp.showPicker) { try { dp.showPicker(); } catch (e) { } }
+    });
 
     // timeline items → edit
     $('#timeline').addEventListener('click', function (e) {
