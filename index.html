@@ -11,9 +11,9 @@
 <meta name="apple-mobile-web-app-title" content="신우">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icon.png?v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="styles.css?v=8">
+<link rel="icon" type="image/png" href="icon.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
@@ -56,9 +56,12 @@
           </div>
           <p class="sub"><span id="ageMonths">6개월 10일</span><span class="sepdot">·</span><span id="dday">D+194</span><span class="sepdot">·</span><span id="ageWeeks">27주 5일</span></p>
         </div>
-        <button class="sync" id="syncBtn" aria-label="동기화 상태">
-          <span class="dot" id="syncDot"></span><span id="syncLabel">동기화</span>
-        </button>
+        <div class="top-actions">
+          <button class="health-pill" id="quickHealthBtn" data-open="health" aria-label="체온·약">🌡️ 체온·약</button>
+          <button class="sync" id="syncBtn" aria-label="동기화 상태">
+            <span class="dot" id="syncDot"></span><span id="syncLabel">동기화</span>
+          </button>
+        </div>
       </div>
 
       <button class="memo" id="memoBtn">
@@ -102,10 +105,10 @@
     </div>
 
     <div class="quick">
-      <button class="qbtn q-feed" data-open="feed"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-formula"/></svg></span><span>맘마</span></button>
+      <button class="qbtn q-bf" data-open="bf"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-bf"/></svg></span><span>모유</span></button>
+      <button class="qbtn q-food" data-open="food"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-food"/></svg></span><span>이유식</span></button>
+      <button class="qbtn q-sleep" id="quickSleepBtn" data-open="sleep"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span><span id="quickSleepLabel">수면</span></button>
       <button class="qbtn q-diaper" data-open="diaper"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-diaper"/></svg></span><span>기저귀</span></button>
-      <button class="qbtn q-sleep" data-open="sleep"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span><span>수면</span></button>
-      <button class="qbtn q-health" data-open="health"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-thermo"/></svg></span><span>체온·약</span></button>
     </div>
 
     <section class="day">
@@ -254,9 +257,9 @@
       <div class="timer-box">
         <div class="timer-time" id="bfTimer">00:00</div>
         <div class="timer-row">
-          <button class="pill-btn" id="bfTimerBtn"><svg viewBox="0 0 24 24"><use href="#i-timer"/></svg><span>타이머 시작</span></button>
-          <button class="pill-btn ghost" id="bfTimerReset">초기화</button>
+          <button class="bf-big-btn" id="bfTimerBtn"><svg viewBox="0 0 24 24"><use href="#i-timer"/></svg><span>수유 시작</span></button>
         </div>
+        <button class="pill-btn ghost sm" id="bfTimerReset" style="margin-top:8px;">초기화</button>
       </div>
       <div class="field">
         <div class="field-head"><span>수유 시간</span><span class="field-val" id="bfMinVal">10분</span></div>
@@ -309,16 +312,16 @@
   <div class="sheet-inner">
     <div class="grab"></div>
     <div class="sheet-head"><h2>기저귀</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
-    <div class="triple">
+    <div class="field">
+      <div class="field-head"><span>시각</span><span class="field-hint" id="diaperHint">종류를 누르면 바로 기록돼요</span></div>
+      <input class="timeinput" type="time" id="diaperTime">
+    </div>
+    <div class="triple diaper-triple">
       <button class="tri" data-kind="wet"><span class="tri-emoji">💧</span><span>소변</span></button>
       <button class="tri" data-kind="dirty"><span class="tri-emoji">💩</span><span>대변</span></button>
       <button class="tri" data-kind="mixed"><span class="tri-emoji">💧💩</span><span>혼합</span></button>
     </div>
-    <div class="field">
-      <div class="field-head"><span>시각</span></div>
-      <input class="timeinput" type="time" id="diaperTime">
-    </div>
-    <button class="primary" id="diaperSave">지금 기록</button>
+    <button class="primary" id="diaperSave" hidden>수정 저장</button>
     <button class="delete" data-delete hidden><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg>이 기록 삭제</button>
   </div>
 </section>
@@ -451,6 +454,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

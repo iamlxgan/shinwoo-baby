@@ -368,6 +368,20 @@
         $('#sleepSub').textContent = '기록 없음';
       }
     }
+    renderSleepBtn();
+  }
+
+  function renderSleepBtn() {
+    var btn = $('#quickSleepBtn'), lbl = $('#quickSleepLabel');
+    if (!btn || !lbl) return;
+    var s = openSleep();
+    if (s) {
+      btn.classList.add('sleeping');
+      lbl.textContent = '수면 중 · ' + shortElapsed(s.at);
+    } else {
+      btn.classList.remove('sleeping');
+      lbl.textContent = '수면';
+    }
   }
 
   /* ---------------- render: day ---------------- */
@@ -828,6 +842,8 @@
         b.classList.toggle('active', editing && b.getAttribute('data-kind') === editing.kind);
       });
       $('#diaperTime').value = editing ? hhmm(editing.at) : defTime;
+      $('#diaperSave').hidden = !editing;
+      $('#diaperHint').textContent = editing ? '종류를 고르고 수정 저장을 누르세요' : '종류를 누르면 바로 기록돼요';
     } else if (name === 'sleep') {
       var open = editing ? (!editing.end ? editing : null) : openSleep();
       $('#sleepStart').value = editing ? hhmm(editing.at) : defTime;
@@ -1090,7 +1106,7 @@
       bfState.started = 0;
       var t = $('#bfTimer'); if (t) t.textContent = '00:00';
       var btn = $('#bfTimerBtn');
-      if (btn) { btn.classList.remove('running'); btn.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-timer"/></svg><span>타이머 시작</span>'; }
+      if (btn) { btn.classList.remove('running'); btn.innerHTML = '<svg viewBox="0 0 24 24"><use href="#i-timer"/></svg><span>수유 시작</span>'; }
     }
   }
 
@@ -1108,8 +1124,8 @@
       });
     });
 
-    // quick buttons
-    $$('.quick [data-open]').forEach(function (b) {
+    // quick buttons & header health pill
+    $$('.quick [data-open], #quickHealthBtn').forEach(function (b) {
       b.addEventListener('click', function () {
         var act = b.getAttribute('data-open');
         if (act === 'sleep') { toggleSleep(); return; }
@@ -1252,7 +1268,7 @@
       b.addEventListener('click', function () {
         diaperKind = b.getAttribute('data-kind');
         $$('#sheet-diaper .tri').forEach(function (x) { x.classList.toggle('active', x === b); });
-        recordDiaper(diaperKind);
+        if (!editing) recordDiaper(diaperKind);
       });
     });
     $('#diaperSave').addEventListener('click', function () {
