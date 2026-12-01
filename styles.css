@@ -2,6 +2,7 @@
    차신우 · 육아 기록 — Apple HIG 스타일
    ============================================================ */
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 :root{
   --bg:#F5F5F7;
