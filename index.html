@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>차신우 · 육아 기록</title>
+<meta name="theme-color" content="#F5F5F7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="신우">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-bf" viewBox="0 0 24 24"><path d="M9.2 3.2h5.6v2.6H9.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 5.8c-1.9 1.2-2.9 3.2-2.9 5.6v6.9a3 3 0 0 0 3 3h5.4a3 3 0 0 0 3-3v-6.9c0-2.4-1-4.4-2.9-5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.1 12.6h9.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-formula" viewBox="0 0 24 24"><path d="M10 2.6h4v2.9h-4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 5.5c-2.6 2-3.9 4.9-3.9 8.4v5.1a2.4 2.4 0 0 0 2.4 2.4h6.9a2.4 2.4 0 0 0 2.4-2.4v-5.1c0-3.5-1.3-6.4-3.9-8.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.3 14.6h7.4M8.3 18h7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M3.4 11.6h17.2c0 4.3-3.4 7.8-7.7 7.8h-1.8c-4.3 0-7.7-3.5-7.7-7.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8.2c-.9-1-1.4-1.9-1.4-2.9 0-1 .7-1.8 1.6-1.8s1.5.7 1.5 1.6M15.8 8.2c.9-1 1.4-1.9 1.4-2.9 0-1-.7-1.8-1.6-1.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-diaper" viewBox="0 0 24 24"><path d="M3.6 7.2h16.8l-1.5 7.6c-.4 2.2-2.3 3.8-4.5 3.8h-4.8c-2.2 0-4.1-1.6-4.5-3.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M3.6 7.2V5.4h16.8v1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.6 7.4c0 2.6.9 4.1 2.4 4.1s2.4-1.5 2.4-4.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.7v2.2M12 19.1v2.2M2.7 12h2.2M19.1 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M13.8 13.9V5.2a2.2 2.2 0 1 0-4.4 0v8.7a4.3 4.3 0 1 0 4.4 0Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M11.6 9.4v5.9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24"><rect x="3.4" y="4.2" width="17.2" height="15.6" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.4 4.4v4.4a4.6 4.6 0 0 0 9.2 0V4.4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5.4 12.6 9.7 17 18.7 7.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.4 6.4 17.6 17.6M17.6 6.4 6.4 17.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.6 5.4 8 12l6.6 6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.4 5.4 16 12l-6.6 6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.4v13.2M5.4 12h13.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5.4 4.2h9.2l4 4v11.6a1 1 0 0 1-1 1H5.4a1 1 0 0 1-1-1V5.2a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14.2 4.4v4.2h4.2M7.6 13h8M7.6 16.6h5.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.2 19.4V4.6M4.2 19.4h15.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="7" y="11.8" width="3" height="5.4" rx="1" fill="currentColor"/><rect x="13.8" y="7.4" width="3" height="9.8" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-baby" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="9.3" cy="10.6" r="1.05" fill="currentColor"/><circle cx="14.7" cy="10.6" r="1.05" fill="currentColor"/><path d="M9.4 14.6a3.4 3.4 0 0 0 5.2 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-syringe" viewBox="0 0 24 24"><path d="M14.6 3.6 20.4 9.4M17.5 6.5l-9 9-3.6 1.1 1.1-3.6 9-9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4.6 19.4 3.2 20.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.6 6.8h14.8M9.4 6.8V4.6h5.2v2.2M6.6 6.8l.9 12.4a1.6 1.6 0 0 0 1.6 1.5h5.8a1.6 1.6 0 0 0 1.6-1.5l.9-12.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.2" r="7.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 9.4v4l2.6 1.8M9.4 2.8h5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ================= 기록 ================= -->
+  <section class="screen active" id="screen-log">
+    <header class="top">
+      <div class="toprow">
+        <div class="who">
+          <h1>차신우</h1>
+          <p class="sub"><span id="ageMonths">6개월 10일</span><span class="sepdot">·</span><span id="dday">D+194</span><span class="sepdot">·</span><span id="ageWeeks">27주 5일</span></p>
+        </div>
+        <button class="sync" id="syncBtn" aria-label="동기화 상태">
+          <span class="dot" id="syncDot"></span><span id="syncLabel">동기화</span>
+        </button>
+      </div>
+
+      <button class="memo" id="memoBtn">
+        <span class="memo-ico"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg></span>
+        <span class="memo-body">
+          <span class="memo-label">교대 메모</span>
+          <span class="memo-text" id="memoText">탭해서 인수인계 메모를 남겨보세요</span>
+        </span>
+        <span class="memo-meta" id="memoMeta">남기기</span>
+      </button>
+    </header>
+
+    <div class="status-grid">
+      <button class="stat" data-open="diaper" id="statDiaper">
+        <span class="stat-top"><span class="sico i-diaper"><svg viewBox="0 0 24 24"><use href="#i-diaper"/></svg></span><span class="stat-label">기저귀</span></span>
+        <span class="stat-value" id="diaperVal">—</span>
+        <span class="stat-sub" id="diaperSub">기록 없음</span>
+      </button>
+      <button class="stat" data-open="feed" id="statFeed">
+        <span class="stat-top"><span class="sico i-bf"><svg viewBox="0 0 24 24"><use href="#i-bf"/></svg></span><span class="stat-label">수유</span></span>
+        <span class="stat-value" id="feedVal">—</span>
+        <span class="stat-sub" id="feedSub">기록 없음</span>
+      </button>
+      <button class="stat" data-open="sleep" id="statSleep">
+        <span class="stat-top"><span class="sico i-sleep"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span><span class="stat-label">수면</span></span>
+        <span class="stat-value" id="sleepVal">—</span>
+        <span class="stat-sub" id="sleepSub">기록 없음</span>
+      </button>
+    </div>
+
+    <section class="hero" id="heroCard">
+      <div class="hero-bubble" id="heroBubble">오늘도 기분 최고!</div>
+      <div class="hero-stage">
+        <img class="hero-img on" id="charIdle" src="chars/idle.jpg" alt="신우" width="400" height="500">
+        <img class="hero-img" id="charFeed" src="chars/feed.jpg" alt="분유 먹는 신우" width="400" height="500">
+        <img class="hero-img" id="charSleep" src="chars/sleep.jpg" alt="자는 신우" width="400" height="500">
+      </div>
+      <div class="hero-foot" id="heroFoot"><span class="hf-dot"></span><span id="heroFootText">평소 모습</span></div>
+    </section>
+
+    <div class="quick">
+      <button class="qbtn q-bf" data-open="bf"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-bf"/></svg></span><span>모유</span></button>
+      <button class="qbtn q-formula" data-open="formula"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-formula"/></svg></span><span>분유</span></button>
+      <button class="qbtn q-food" data-open="food"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-food"/></svg></span><span>이유식</span></button>
+      <button class="qbtn q-diaper" data-open="diaper"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-diaper"/></svg></span><span>기저귀</span></button>
+      <button class="qbtn q-sleep" data-open="sleep"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span><span>수면</span></button>
+      <button class="qbtn q-health" data-open="health"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-thermo"/></svg></span><span>체온·약</span></button>
+    </div>
+
+    <section class="day">
+      <div class="daybar">
+        <button class="daynav" id="prevDay" aria-label="이전 날"><svg viewBox="0 0 24 24"><use href="#i-left"/></svg></button>
+        <button class="daylabel" id="dayLabel">오늘</button>
+        <button class="daynav" id="nextDay" aria-label="다음 날"><svg viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+      </div>
+
+      <div class="daymax">
+        <div class="dmax"><span class="dl">총 수면</span><span class="dv" id="sumSleep">0분</span></div>
+        <div class="dmax"><span class="dl">수유</span><span class="dv" id="sumFeed">0ml</span><span class="dsub" id="sumFeedSub">모유 0분</span></div>
+        <div class="dmax"><span class="dl">기저귀</span><span class="dv" id="sumDiaper">0회</span></div>
+      </div>
+
+      <ul class="timeline" id="timeline"></ul>
+    </section>
+  </section>
+
+  <!-- ================= 패턴 ================= -->
+  <section class="screen" id="screen-pattern">
+    <header class="pagehead">
+      <h1>패턴</h1>
+      <p class="sub">최근 7일</p>
+    </header>
+
+    <div class="avg-grid">
+      <div class="avg"><span class="al">평균 분유</span><span class="av" id="avgFormula">—</span><span class="as" id="avgBf">모유 —</span></div>
+      <div class="avg"><span class="al">평균 수면</span><span class="av" id="avgSleep">—</span><span class="as" id="avgSleepSub">하루 합계</span></div>
+      <div class="avg"><span class="al">평균 기저귀</span><span class="av" id="avgDiaper">—</span><span class="as" id="avgDiaperSub">하루 평균</span></div>
+    </div>
+
+    <section class="card chart-card">
+      <div class="chart-head"><h2>수유량</h2><span class="chart-note">분유 ml · 아래 모유 분</span></div>
+      <div class="chart" id="chartFeed"></div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head"><h2>수면</h2><span class="chart-note">하루 합계 시간</span></div>
+      <div class="chart" id="chartSleep"></div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head"><h2>기저귀</h2><span class="chart-note">하루 횟수</span></div>
+      <div class="chart" id="chartDiaper"></div>
+    </section>
+
+    <section class="card insight-card">
+      <h2>수유 간격</h2>
+      <div id="feedInterval" class="insight">기록이 쌓이면 평균 수유 간격을 보여드려요.</div>
+    </section>
+  </section>
+
+  <!-- ================= 성장 ================= -->
+  <section class="screen" id="screen-growth">
+    <header class="pagehead">
+      <h1>성장</h1>
+      <p class="sub" id="growthSub">몸무게·키·머리둘레 기록</p>
+    </header>
+
+    <section class="card growth-hero">
+      <div class="gh-row">
+        <div class="gh-main">
+          <span class="gh-label">최근 몸무게</span>
+          <div class="gh-value"><span id="gWeight">—</span><span class="gh-unit">kg</span></div>
+          <span class="gh-delta" id="gWeightDelta"></span>
+        </div>
+        <div class="gh-side">
+          <div class="gh-mini"><span>키</span><b id="gHeight">—</b></div>
+          <div class="gh-mini"><span>머리</span><b id="gHead">—</b></div>
+        </div>
+      </div>
+      <div class="spark" id="growthChart"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>성장 기록</h2>
+        <button class="small-add" id="addGrowth"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>추가</button>
+      </div>
+      <ul class="glist" id="growthList"></ul>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>예방접종</h2>
+        <span class="card-note" id="vaccProgress">0 / 0</span>
+      </div>
+      <div id="vaccList" class="checklist"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>영유아 건강검진</h2>
+        <span class="card-note" id="checkupProgress">0 / 4</span>
+      </div>
+      <div id="checkupList" class="checklist checklist-tight"></div>
+    </section>
+
+    <p class="footnote">접종·검진 시기는 질병관리청·국민건강보험 기준을 참고한 안내입니다. 실제 일정은 소아과 상담으로 확정하세요.</p>
+  </section>
+</div>
+
+<!-- ================= tab bar ================= -->
+<nav class="tabbar" id="tabbar">
+  <button class="tab active" data-tab="log">
+    <svg viewBox="0 0 24 24"><use href="#i-baby"/></svg><span>기록</span>
+  </button>
+  <button class="tab" data-tab="pattern">
+    <svg viewBox="0 0 24 24"><use href="#i-chart"/></svg><span>패턴</span>
+  </button>
+  <button class="tab" data-tab="growth">
+    <svg viewBox="0 0 24 24"><use href="#i-scale"/></svg><span>성장</span>
+  </button>
+</nav>
+
+<!-- ================= sheets ================= -->
+<div class="backdrop" id="backdrop"></div>
+
+<!-- 모유 -->
+<section class="sheet" id="sheet-bf" data-sheet="bf">
+  <div class="sheet-inner">
+    <div class="grab"></div>
+    <div class="sheet-head"><h2>모유</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+    <div class="seg" id="bfSide">
+      <button class="segbtn active" data-side="L">왼쪽</button>
+      <button class="segbtn" data-side="R">오른쪽</button>
+      <button class="segbtn" data-side="both">양쪽</button>
+    </div>
+    <div class="timer-box">
+      <div class="timer-time" id="bfTimer">00:00</div>
+      <div class="timer-row">
+        <button class="pill-btn" id="bfTimerBtn"><svg viewBox="0 0 24 24"><use href="#i-timer"/></svg><span>타이머 시작</span></button>
+        <button class="pill-btn ghost" id="bfTimerReset">초기화</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="field-head"><span>수유 시간</span><span class="field-val" id="bfMinVal">10분</span></div>
+      <div class="chips" id="bfChips">
+        <button class="chip" data-min="5">5분</button>
+        <button class="chip" data-min="10">10분</button>
+        <button class="chip" data-min="15">15분</button>
+        <button class="chip" data-min="20">20분</button>
+        <button class="chip" data-min="25">25분</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="field-head"><span>시각</span></div>
+      <input class="timeinput" type="time" id="bfTime">
+    </div>
+    <button class="primary" id="bfSave">기록하기</button>
+    <button class="delete" data-delete hidden><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg>이 기록 삭제</button>
+  </div>
+</section>
+
+<!-- 분유 -->
+<section class="sheet" id="sheet-formula" data-sheet="formula">
+  <div class="sheet-inner">
+    <div class="grab"></div>
+    <div class="sheet-head"><h2>분유</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+    <div class="big-value"><span id="formulaMl">120</span><span class="bv-unit">ml</span></div>
+    <div class="chips wrap" id="formulaChips">
+      <button class="chip" data-ml="40">40</button>
+      <button class="chip" data-ml="60">60</button>
+      <button class="chip" data-ml="80">80</button>
+      <button class="chip" data-ml="100">100</button>
+      <button class="chip" data-ml="120">120</button>
+      <button class="chip" data-ml="140">140</button>
+      <button class="chip" data-ml="160">160</button>
+      <button class="chip" data-ml="180">180</button>
+      <button class="chip" data-ml="200">200</button>
+    </div>
+    <div class="stepper">
+      <button class="step-btn" id="formulaMinus">−</button>
+      <input class="step-input" id="formulaInput" type="number" inputmode="numeric" min="0" max="400" step="10" value="120">
+      <button class="step-btn" id="formulaPlus">+</button>
+    </div>
+    <div class="field">
+      <div class="field-head"><span>시각</span><span class="field-hint" id="formulaHint"></span></div>
+      <input class="timeinput" type="time" id="formulaTime">
+    </div>
+    <button class="primary" id="formulaSave">기록하기</button>
+    <button class="delete" data-delete hidden><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg>이 기록 삭제</button>
+  </div>
+</section>
+
+<!-- 이유식 -->
+<section class="sheet" id="sheet-food" data-sheet="food">
+  <div class="sheet-inner">
+    <div class="grab"></div>
+    <div class="sheet-head"><h2>이유식</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+    <div class="field">
+      <div class="field-head"><span>메뉴</span></div>
+      <input class="textinput" id="foodMenu" type="text" placeholder="예: 쌀미음 + 애호박">
+    </div>
+    <div class="chips wrap" id="foodChips">
+      <button class="chip" data-menu="쌀미음">쌀미음</button>
+      <button class="chip" data-menu="쌀미음 + 애호박">쌀미음 + 애호박</button>
+      <button class="chip" data-menu="쌀미음 + 단호박">쌀미음 + 단호박</button>
+      <button class="chip" data-menu="소고기 미음">소고기 미음</button>
+      <button class="chip" data-menu="과일 퓨레">과일 퓨레</button>
+    </div>
+    <div class="big-value small"><span id="foodMl">60</span><span class="bv-unit">ml</span></div>
+    <div class="stepper">
+      <button class="step-btn" id="foodMinus">−</button>
+      <input class="step-input" id="foodInput" type="number" inputmode="numeric" min="0" max="400" step="10" value="60">
+      <button class="step-btn" id="foodPlus">+</button>
+    </div>
+    <div class="field">
+      <div class="field-head"><span>시각</span></div>
+      <input class="timeinput" type="time" id="foodTime">
+    </div>
+    <button class="primary" id="foodSave">기록하기</button>
+    <button class="delete" data-delete hidden><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg>이 기록 삭제</button>
+  </div>
+</section>
+
+<!-- 기저귀 -->
+<section class="sheet" id="sheet-diaper" data-sheet="diaper">
+  <div class="sheet-inner">
+    <div class="grab"></div>
+    <div class="sheet-head"><h2>기저귀</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+    <div class="triple">
+      <button class="tri" data-kind="wet"><span class="tri-emoji">💧</span><span>소변</span></button>
+      <button class="tri" data-kind="dirty"><span class="tri-emoji">💩</span><span>대변</span></button>
+      <button class="tri" data-kind="mixed"><span class="tri-emoji">💧💩</span><span>혼합</span></button>
+    </div>
+    <div class="field">
+      <div class="field-head"><span>시각</span></div>
+      <input class="timeinput" type="time" id="diaperTime">
+    </div>
+    <button class="primary" id="diaperSave">지금 기록</button>
+    <button class="delete" data-delete hidden><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg>이 기록 삭제</button>
+  </div>
+</section>
+
+<!-- 수면 -->
+<section class="sheet" id="sheet-sleep" data-sheet="sleep">
+  <div class="sheet-inner">
+    <div class="grab"></div>
+    <div class="sheet-head"><h2>수면</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+    <div class="sleep-state" id="sleepState">
+      <div class="ss-icon"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></div>
+      <div class="ss-body"><span class="ss-title" id="sleepTitle">지금 자고 있지 않아요</span><span class="ss-sub" id="sleepSubText">잠들면 아래 버튼을 눌러주세요</span></div>
+    </div>
+    <button class="primary big" id="sleepToggle">잠듦 기록</button>
+    <div class="field manual">
+      <div class="field-head"><span>수동 입력</span><span class="field-hint">잠든 시각 · 깬 시각</span></div>
+      <div class="timepair">
+        <input class="timeinput" type="time" id="sleepStart">
+        <input class="timeinput" type="time" id="sleepEnd">
+      </div>
+      <button class="secondary" id="sleepManualSave">수동으로 기록</button>
+    </div>
+    <button class="delete" data-delete hidden><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg>이 기록 삭제</button>
+  </div>
+</section>
+
+<!-- 체온·약 -->
+<section class="sheet" id="sheet-health" data-sheet="health">
+  <div class="sheet-inner tall">
+    <div class="grab"></div>
+    <div class="sheet-head"><h2>체온·약</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+
+    <div class="field">
+      <div class="field-head"><span>체온</span><span class="field-hint" id="tempHint">최근 기록 없음</span></div>
+      <div class="temp-stepper">
+        <button class="step-btn" id="tempMinus">−</button>
+        <div class="temp-val"><span id="tempVal">37.0</span><span class="unit">°C</span></div>
+        <button class="step-btn" id="tempPlus">+</button>
+      </div>
+      <div class="chips" id="tempChips">
+        <button class="chip" data-temp="36.5">36.5</button>
+        <button class="chip" data-temp="37.0">37.0</button>
+        <button class="chip" data-temp="37.5">37.5</button>
+        <button class="chip" data-temp="38.0">38.0</button>
+        <button class="chip" data-temp="38.5">38.5</button>
+      </div>
+      <button class="secondary" id="tempSave">체온 기록</button>
+    </div>
+
+    <div class="hr"></div>
+
+    <div class="field">
+      <div class="field-head"><span>해열제</span><span class="field-hint">교차 복용</span></div>
+      <div class="med" id="medAce" data-drug="acetaminophen">
+        <div class="med-top"><span class="med-name">아세트아미노펜</span><span class="med-when" data-when>기록 없음</span></div>
+        <div class="med-bar"><span class="med-fill"></span></div>
+        <div class="med-bot"><span class="med-next" data-next></span><button class="med-btn" data-med>복용 기록</button></div>
+      </div>
+      <div class="med" id="medIbu" data-drug="ibuprofen">
+        <div class="med-top"><span class="med-name">이부프로펜</span><span class="med-when" data-when>기록 없음</span></div>
+        <div class="med-bar"><span class="med-fill"></span></div>
+        <div class="med-bot"><span class="med-next" data-next></span><button class="med-btn" data-med>복용 기록</button></div>
+      </div>
+      <p class="note">같은 약은 아세트아미노펜 4~6시간·이부프로펜 6~8시간 간격, 하루 최대 4회. 다른 계열로 바꿀 때도 최소 2시간은 두세요. 체온 38.5°C 이상이거나 3개월 미만 아기의 발열은 진료가 필요합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 교대 메모 -->
+<section class="sheet" id="sheet-memo" data-sheet="memo">
+  <div class="sheet-inner">
+    <div class="grab"></div>
+    <div class="sheet-head"><h2>교대 메모</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+    <div class="seg" id="memoWho">
+      <button class="segbtn active" data-who="엄마">엄마</button>
+      <button class="segbtn" data-who="아빠">아빠</button>
+    </div>
+    <textarea class="textarea" id="memoInput" rows="3" maxlength="120" placeholder="예: 15:30 분유 140 남았어요. 다음 수유는 18시쯤."></textarea>
+    <div class="memo-shortcuts" id="memoShortcuts">
+      <button class="chip" data-memo="분유 데워뒀어요">분유 데워뒀어요</button>
+      <button class="chip" data-memo="기저귀 갈고 재웠어요">기저귀 갈고 재웠어요</button>
+      <button class="chip" data-memo="해열제 복용 시간 확인해줘">해열제 확인</button>
+    </div>
+    <button class="primary" id="memoSave">메모 남기기</button>
+    <button class="delete" id="memoClear">메모 지우기</button>
+  </div>
+</section>
+
+<!-- 성장 기록 추가 -->
+<section class="sheet" id="sheet-growth" data-sheet="growth">
+  <div class="sheet-inner">
+    <div class="grab"></div>
+    <div class="sheet-head"><h2 id="growthTitle">성장 기록</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+    <div class="field">
+      <div class="field-head"><span>날짜</span></div>
+      <input class="textinput" id="gDate" type="date">
+    </div>
+    <div class="triple-input">
+      <label class="ti"><span>몸무게</span><input id="gWeightInput" type="number" inputmode="decimal" step="0.1" min="0" placeholder="0.0"><i>kg</i></label>
+      <label class="ti"><span>키</span><input id="gHeightInput" type="number" inputmode="decimal" step="0.1" min="0" placeholder="0.0"><i>cm</i></label>
+      <label class="ti"><span>머리둘레</span><input id="gHeadInput" type="number" inputmode="decimal" step="0.1" min="0" placeholder="0.0"><i>cm</i></label>
+    </div>
+    <button class="primary" id="growthSave">저장</button>
+    <button class="delete" id="growthDelete" hidden><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg>이 기록 삭제</button>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js?v=2"></script>
+</body>
+</html>
