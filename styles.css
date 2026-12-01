@@ -359,7 +359,7 @@ h1,h2,h3,p{ margin:0; }
 .health-alert[hidden]{ display:none !important; }
 .day-bar{
   display:flex; align-items:center; justify-content:space-between;
-  padding:4px 4px 8px;
+  padding:14px 4px 10px;
 }
 .day-bar-title{ font-size:13px; font-weight:700; color:var(--label2); }
 .copy-day-btn{
