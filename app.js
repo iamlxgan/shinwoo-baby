@@ -1273,9 +1273,6 @@
       $('#foodMl').textContent = v;
     }
     $('#foodRange').addEventListener('input', function () { setFood(+this.value); });
-    $$('#foodChips .chip').forEach(function (b) {
-      b.addEventListener('click', function () { $('#foodMenu').value = b.getAttribute('data-menu'); });
-    });
     $('#foodSave').addEventListener('click', recordFood);
 
     // diaper
