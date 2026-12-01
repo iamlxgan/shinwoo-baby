@@ -110,14 +110,15 @@ h1,h2,h3,p{ margin:0; }
 .hero::before{
   content:""; position:absolute; inset:0;
   background:
-    radial-gradient(115% 85% at 50% 4%, #EDF3FF 0%, rgba(255,255,255,0) 62%),
-    radial-gradient(90% 70% at 82% 100%, #FFF3EC 0%, rgba(255,255,255,0) 58%);
+    radial-gradient(115% 85% at 50% 0%, #E8F0FF 0%, rgba(255,255,255,0) 66%),
+    radial-gradient(85% 65% at 84% 100%, #FFEDE3 0%, rgba(255,255,255,0) 60%);
   pointer-events:none;
 }
 .hero-stage{ position:relative; height:164px; display:flex; align-items:flex-end; justify-content:center; }
 .hero-img{
   position:absolute; bottom:-2px; height:164px; width:auto;
   opacity:0; transform:translateY(8px) scale(.96);
+  mix-blend-mode:multiply;
   transition:opacity .42s var(--ease), transform .42s var(--ease);
   will-change:opacity, transform;
   pointer-events:none;
