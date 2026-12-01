@@ -201,6 +201,18 @@ h1,h2,h3,p{ margin:0; }
   outline:none;
 }
 .feed-tabs{ margin-bottom:14px; }
+#sheet-feed .sheet-inner{
+  min-height:510px;
+  display:flex;
+  flex-direction:column;
+}
+#sheet-feed .feed-panel{
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+}
+#sheet-feed .feed-panel[hidden]{ display:none !important; }
+#sheet-feed .feed-panel .primary{ margin-top:auto; }
 .ml-range::-webkit-slider-thumb{
   -webkit-appearance:none; appearance:none; width:28px; height:28px;
   border-radius:50%; background:#007AFF; border:3px solid #fff;
