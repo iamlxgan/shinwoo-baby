@@ -213,8 +213,21 @@ h1,h2,h3,p{ margin:0; }
   flex-direction:column;
 }
 #sheet-feed .feed-panel[hidden]{ display:none !important; }
-#sheet-feed .feed-panel[data-feed-panel="formula"]{ padding-top:86px; }
+#sheet-feed .feed-panel[data-feed-panel="formula"] .big-value,
+#sheet-feed .feed-panel[data-feed-panel="food"] .big-value{
+  margin-top:auto;
+  margin-bottom:6px;
+  font-size:44px;
+}
+#sheet-feed .feed-panel[data-feed-panel="formula"] .range-wrap,
+#sheet-feed .feed-panel[data-feed-panel="food"] .range-wrap{
+  margin:0 0 18px;
+}
 #sheet-feed .feed-panel .field:last-of-type{ margin-top:auto; }
+#sheet-feed .feed-panel[data-feed-panel="formula"] .field:last-of-type,
+#sheet-feed .feed-panel[data-feed-panel="food"] .field:last-of-type{
+  margin-top:0;
+}
 #sheet-feed .feed-panel .primary{ margin-top:8px; }
 .ml-range::-webkit-slider-thumb{
   -webkit-appearance:none; appearance:none; width:28px; height:28px;

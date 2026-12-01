@@ -887,12 +887,6 @@
       updateRangeFill($('#foodRange'));
       $('#foodMl').textContent = fml;
       $('#foodTime').value = (editing && editing.type === 'food') ? hhmm(editing.at) : defTime;
-      foodNewIng = !!(editing && editing.type === 'food' && editing.newIng);
-      foodReaction = (editing && editing.type === 'food' && editing.reaction) ? editing.reaction : '';
-      $('#foodNewBtn').classList.toggle('active', foodNewIng);
-      $$('#foodReactChips [data-react]').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-react') === foodReaction);
-      });
     } else if (name === 'diaper') {
       $$('#sheet-diaper .tri').forEach(function (b) {
         b.classList.toggle('active', editing && b.getAttribute('data-kind') === editing.kind);
@@ -1331,19 +1325,6 @@
       $('#foodMl').textContent = v;
     }
     $('#foodRange').addEventListener('input', function () { setFood(+this.value); });
-    $('#foodNewBtn').addEventListener('click', function () {
-      foodNewIng = !foodNewIng;
-      this.classList.toggle('active', foodNewIng);
-    });
-    $$('#foodReactChips [data-react]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var r = b.getAttribute('data-react');
-        foodReaction = (foodReaction === r) ? '' : r;
-        $$('#foodReactChips [data-react]').forEach(function (x) {
-          x.classList.toggle('active', x.getAttribute('data-react') === foodReaction);
-        });
-      });
-    });
     $('#foodSave').addEventListener('click', recordFood);
 
     var copyBtn = $('#copyDayBtn');
