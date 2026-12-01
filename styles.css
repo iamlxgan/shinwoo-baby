@@ -202,7 +202,7 @@ h1,h2,h3,p{ margin:0; }
 }
 .feed-tabs{ margin-bottom:14px; }
 #sheet-feed .sheet-inner{
-  height:575px;
+  height:595px;
   max-height:88vh;
   display:flex;
   flex-direction:column;
@@ -213,16 +213,16 @@ h1,h2,h3,p{ margin:0; }
   flex-direction:column;
 }
 #sheet-feed .feed-panel[hidden]{ display:none !important; }
-#sheet-feed .timer-box{ padding:4px 0 0; }
-#sheet-feed .timer-time{ font-size:28px; margin-bottom:6px; }
-#sheet-feed .timer-row{ display:flex; align-items:center; justify-content:center; gap:8px; }
+#sheet-feed .timer-box{ padding:2px 0 0; }
+#sheet-feed .timer-time{ font-size:28px; margin-bottom:4px; }
+#sheet-feed .timer-row{ display:flex; align-items:center; justify-content:center; }
 #sheet-feed .feed-panel .big-value{
   margin-top:auto;
-  margin-bottom:4px;
-  font-size:42px;
+  margin-bottom:2px;
+  font-size:40px;
 }
 #sheet-feed .feed-panel .range-wrap{
-  margin:0 0 12px;
+  margin:0 0 10px;
 }
 #sheet-feed .feed-panel .field:last-of-type{
   margin-top:0;
