@@ -64,33 +64,35 @@
       </button>
     </header>
 
-    <div class="status-grid">
-      <button class="stat" data-open="diaper" id="statDiaper">
-        <span class="stat-top"><span class="sico i-diaper"><svg viewBox="0 0 24 24"><use href="#i-diaper"/></svg></span><span class="stat-label">기저귀</span></span>
-        <span class="stat-value" id="diaperVal">—</span>
-        <span class="stat-sub" id="diaperSub">기록 없음</span>
-      </button>
-      <button class="stat" data-open="feed" id="statFeed">
-        <span class="stat-top"><span class="sico i-bf"><svg viewBox="0 0 24 24"><use href="#i-bf"/></svg></span><span class="stat-label">수유</span></span>
-        <span class="stat-value" id="feedVal">—</span>
-        <span class="stat-sub" id="feedSub">기록 없음</span>
-      </button>
-      <button class="stat" data-open="sleep" id="statSleep">
-        <span class="stat-top"><span class="sico i-sleep"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span><span class="stat-label">수면</span></span>
-        <span class="stat-value" id="sleepVal">—</span>
-        <span class="stat-sub" id="sleepSub">기록 없음</span>
-      </button>
-    </div>
+    <div class="hero-split">
+      <section class="hero" id="heroCard">
+        <div class="hero-bubble" id="heroBubble">오늘도 기분 최고!</div>
+        <div class="hero-stage">
+          <img class="hero-img on" id="charIdle" src="chars/idle.jpg?v=3" alt="신우" width="400" height="400">
+          <img class="hero-img" id="charFeed" src="chars/feed.jpg?v=3" alt="분유 먹는 신우" width="400" height="400">
+          <img class="hero-img" id="charSleep" src="chars/sleep.jpg?v=3" alt="자는 신우" width="400" height="400">
+        </div>
+        <div class="hero-foot" id="heroFoot"><span class="hf-dot"></span><span id="heroFootText">평소 모습</span></div>
+      </section>
 
-    <section class="hero" id="heroCard">
-      <div class="hero-bubble" id="heroBubble">오늘도 기분 최고!</div>
-      <div class="hero-stage">
-        <img class="hero-img on" id="charIdle" src="chars/idle.jpg?v=2" alt="신우" width="400" height="400">
-        <img class="hero-img" id="charFeed" src="chars/feed.jpg?v=2" alt="분유 먹는 신우" width="400" height="400">
-        <img class="hero-img" id="charSleep" src="chars/sleep.jpg?v=2" alt="자는 신우" width="400" height="400">
+      <div class="status-col">
+        <button class="stat" data-open="diaper" id="statDiaper">
+          <span class="sico i-diaper"><svg viewBox="0 0 24 24"><use href="#i-diaper"/></svg></span>
+          <span class="stat-main"><span class="stat-label">기저귀</span><span class="stat-sub" id="diaperSub">기록 없음</span></span>
+          <span class="stat-value" id="diaperVal">—</span>
+        </button>
+        <button class="stat" data-open="feed" id="statFeed">
+          <span class="sico i-bf"><svg viewBox="0 0 24 24"><use href="#i-bf"/></svg></span>
+          <span class="stat-main"><span class="stat-label">수유</span><span class="stat-sub" id="feedSub">기록 없음</span></span>
+          <span class="stat-value" id="feedVal">—</span>
+        </button>
+        <button class="stat" data-open="sleep" id="statSleep">
+          <span class="sico i-sleep"><svg viewBox="0 0 24 24"><use href="#i-moon"/></svg></span>
+          <span class="stat-main"><span class="stat-label">수면</span><span class="stat-sub" id="sleepSub">기록 없음</span></span>
+          <span class="stat-value" id="sleepVal">—</span>
+        </button>
       </div>
-      <div class="hero-foot" id="heroFoot"><span class="hf-dot"></span><span id="heroFootText">평소 모습</span></div>
-    </section>
+    </div>
 
     <div class="quick">
       <button class="qbtn q-bf" data-open="bf"><span class="qico"><svg viewBox="0 0 24 24"><use href="#i-bf"/></svg></span><span>모유</span></button>
@@ -260,6 +262,10 @@
     <div class="grab"></div>
     <div class="sheet-head"><h2>분유</h2><button class="x" data-close><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
     <div class="big-value"><span id="formulaMl">120</span><span class="bv-unit">ml</span></div>
+    <div class="range-wrap">
+      <input class="ml-range" id="formulaRange" type="range" min="0" max="280" step="10" value="120">
+      <div class="range-ticks"><span>0</span><span>100</span><span>200</span><span>280ml</span></div>
+    </div>
     <div class="chips wrap" id="formulaChips">
       <button class="chip" data-ml="40">40</button>
       <button class="chip" data-ml="60">60</button>
@@ -302,6 +308,10 @@
       <button class="chip" data-menu="과일 퓨레">과일 퓨레</button>
     </div>
     <div class="big-value small"><span id="foodMl">60</span><span class="bv-unit">ml</span></div>
+    <div class="range-wrap">
+      <input class="ml-range" id="foodRange" type="range" min="0" max="200" step="5" value="60">
+      <div class="range-ticks"><span>0</span><span>60</span><span>120</span><span>200ml</span></div>
+    </div>
     <div class="stepper">
       <button class="step-btn" id="foodMinus">−</button>
       <input class="step-input" id="foodInput" type="number" inputmode="numeric" min="0" max="400" step="10" value="60">

@@ -749,6 +749,7 @@
     } else if (name === 'formula') {
       var ml = editing ? num(editing.ml) : 120;
       $('#formulaInput').value = ml;
+      $('#formulaRange').value = Math.min(280, ml);
       $('#formulaMl').textContent = ml;
       $$('#formulaChips .chip').forEach(function (b) { b.classList.toggle('active', +b.getAttribute('data-ml') === ml); });
       $('#formulaTime').value = editing ? hhmm(editing.at) : defTime;
@@ -758,6 +759,7 @@
       var fml = editing ? num(editing.ml) : 60;
       $('#foodMenu').value = editing ? (editing.menu || '') : '';
       $('#foodInput').value = fml;
+      $('#foodRange').value = Math.min(200, fml);
       $('#foodMl').textContent = fml;
       $('#foodTime').value = editing ? hhmm(editing.at) : defTime;
     } else if (name === 'diaper') {
@@ -1137,23 +1139,36 @@
     function setFormula(v) {
       v = Math.max(0, Math.round(v));
       $('#formulaInput').value = v;
+      $('#formulaRange').value = Math.min(280, v);
       $('#formulaMl').textContent = v;
       $$('#formulaChips .chip').forEach(function (x) { x.classList.toggle('active', +x.getAttribute('data-ml') === v); });
     }
+    $('#formulaRange').addEventListener('input', function () { setFormula(+this.value); });
     $$('#formulaChips .chip').forEach(function (b) {
       b.addEventListener('click', function () { setFormula(+b.getAttribute('data-ml')); });
     });
     $('#formulaMinus').addEventListener('click', function () { setFormula(num($('#formulaInput').value) - 10); });
     $('#formulaPlus').addEventListener('click', function () { setFormula(num($('#formulaInput').value) + 10); });
-    $('#formulaInput').addEventListener('input', function () { $('#formulaMl').textContent = num(this.value); });
+    $('#formulaInput').addEventListener('input', function () {
+      var v = num(this.value);
+      $('#formulaMl').textContent = v;
+      $('#formulaRange').value = Math.min(280, v);
+    });
     $('#formulaSave').addEventListener('click', recordFormula);
 
     // food
     function setFood(v) {
       v = Math.max(0, Math.round(v));
       $('#foodInput').value = v;
+      $('#foodRange').value = Math.min(200, v);
       $('#foodMl').textContent = v;
     }
+    $('#foodRange').addEventListener('input', function () { setFood(+this.value); });
+    $('#foodInput').addEventListener('input', function () {
+      var v = num(this.value);
+      $('#foodMl').textContent = v;
+      $('#foodRange').value = Math.min(200, v);
+    });
     $('#foodMinus').addEventListener('click', function () { setFood(num($('#foodInput').value) - 10); });
     $('#foodPlus').addEventListener('click', function () { setFood(num($('#foodInput').value) + 10); });
     $$('#foodChips .chip').forEach(function (b) {
