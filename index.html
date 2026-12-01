@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon.png?v=3">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 
@@ -60,7 +60,6 @@
           <p class="sub"><span id="ageMonths">6개월 10일</span><span class="sepdot">·</span><span id="dday">D+194</span><span class="sepdot">·</span><span id="ageWeeks">27주 5일</span></p>
         </div>
         <div class="top-actions">
-          <button class="health-pill" id="quickHealthBtn" data-open="health" aria-label="체온·약">🌡️ 체온·약</button>
           <button class="sync" id="syncBtn" aria-label="동기화 상태">
             <span class="dot" id="syncDot"></span><span id="syncLabel">동기화</span>
           </button>
@@ -161,9 +160,12 @@
 
   <!-- ================= 성장 ================= -->
   <section class="screen" id="screen-growth">
-    <header class="pagehead">
-      <h1>성장</h1>
-      <p class="sub" id="growthSub">몸무게·키·머리둘레 기록</p>
+    <header class="pagehead pagehead-row">
+      <div>
+        <h1>성장</h1>
+        <p class="sub" id="growthSub">몸무게·키·머리둘레 기록</p>
+      </div>
+      <button class="health-pill health-pill-lg" id="quickHealthBtn" data-open="health" aria-label="체온·약">🌡️ 체온·약</button>
     </header>
 
     <section class="card growth-hero">

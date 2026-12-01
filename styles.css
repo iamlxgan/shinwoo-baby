@@ -332,6 +332,8 @@ h1,h2,h3,p{ margin:0; }
 
 /* ---------------- page head (pattern/growth) ---------------- */
 .pagehead{ padding:10px 2px 4px; }
+.pagehead-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.health-pill-lg{ padding:8px 13px; font-size:13px; border-radius:999px; }
 .pagehead h1{ font-size:27px; font-weight:700; letter-spacing:-.6px; }
 .pagehead .sub{ margin-top:2px; font-size:13px; color:var(--label2); font-weight:500; }
 
